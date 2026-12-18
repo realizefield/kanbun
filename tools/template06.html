@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漢文 第6講　再読文字</title>
+<style>
+:root{--ink:#152d37;--muted:#47616a;--teal:#006453;--pale:#eaf6f2;--line:#c6dcd6;--blue:#174c81;--red:#a32639}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7f5;color:var(--ink);font-family:"BIZ UDGothic","Yu Gothic",Meiryo,sans-serif;line-height:1.65}
+main{max-width:760px;margin:auto;padding:32px 18px 54px}
+header{border-bottom:2px solid var(--teal);padding:0 0 20px;margin-bottom:20px}
+header p{margin:0 0 4px;color:var(--teal);font-weight:700}
+h1,h2,p{margin:0 0 12px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.3}
+h2{font-size:21px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.rule{font-weight:700}
+.example{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center;gap:12px}
+.reading{font-weight:bold;color:var(--teal)}
+.vertical{display:flex;flex-direction:column;align-items:center;gap:1px;margin:0 auto;width:88px}
+.cell{display:block;position:relative;width:88px;height:58px;text-align:center}
+.glyph{position:absolute;top:0;left:24px;width:40px;font-family:"Yu Mincho","MS Mincho",serif;font-weight:600;font-size:38px;line-height:56px}
+.mark,.okuri,.rank{position:absolute;font-weight:700;font-size:15px;line-height:1}
+.mark{bottom:5px;left:8px;color:var(--red)}
+.okuri{writing-mode:vertical-rl;right:5px;top:25px;white-space:nowrap;color:var(--blue);letter-spacing:.03em}
+.okuri.long{top:9px}
+.rank{top:3px;left:4px;width:19px;color:var(--teal);font-size:13px;line-height:1.12;white-space:pre-line}
+.patterns{margin:8px 0 0;padding-left:1.35em}
+#selection{min-height:1.65em;overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}
+button.cell{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:0}
+button.cell:hover{border-color:var(--teal)}
+button.cell.picked{background:var(--pale);border-color:var(--teal)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.action{padding:7px 14px;border:1px solid var(--teal);border-radius:8px;color:var(--teal);background:#fff;font-weight:700}
+.primary{background:var(--teal);color:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+#practice-line{margin:14px auto}
+#feedback{min-height:3.3em}
+#progress{color:var(--muted);font-weight:700}
+.print-only{display:none}
+@media(max-width:420px){main{padding-top:22px}.panel{padding:14px}.example{grid-template-columns:90px minmax(0,1fr);gap:8px}}
+@page{size:A4;margin:17mm}
+@media print{
+  body{background:#fff;color:#142b2e;font-size:11pt}
+  main{padding:0;max-width:none}
+  header{margin-bottom:12px;padding-bottom:12px}
+  h1{font-size:27pt}
+  .screen-only{display:none!important}
+  .print-only{display:block}
+  .panel{break-inside:avoid;margin:12px 0;padding:13px 16px;border-radius:8px}
+  .worksheet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .worksheet section{border:1px solid #b9ceca;padding:10px 8px;border-radius:8px;text-align:center;break-inside:avoid}
+  .worksheet h3{margin:0 0 8px;font-size:11pt}
+  .worksheet .vertical{min-height:205px}
+  .vertical .cell{height:44px}
+  .vertical .rank{font-size:11px;top:1px}
+  .vertical .glyph{font-size:28px;line-height:36px}
+  .vertical .okuri{top:16px;font-size:11px;right:12px}
+  .vertical .okuri.long{top:7px}
+  .vertical .mark{font-size:12px;bottom:3px;left:12px}
+  .answer-line{height:24px;border-bottom:1px solid #7b9690;margin:0 6px 8px}
+  .answer-sheet{break-before:page}
+  .answer-item{margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #b9ceca}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p>漢文の基礎　第6講</p>
+  <h1>再読文字「当・宜・須」</h1>
+</header>
+<section class="panel" aria-labelledby="example-title">
+  <h2 id="example-title">二度目は「べし」と読む</h2>
+  <p class="rule">当・宜・須は、一度目の読み方がそれぞれ異なります。二度目は、どれも「べし」と読みます。</p>
+  <div class="example">
+    <div id="example-line" class="vertical"></div>
+    <div>
+      <p><strong>① 当（まさに） → ② 学（まなぶ） → ③ 当（べし）</strong> の順に読む。</p>
+      <p class="reading">書き下し文　当に学ぶべし</p>
+      <p>「当」は先に「当に」と読みます。「学ぶ」と読んだら、レ点で「当」に戻って「べし」と読みます。意味は「学ぶべきだ」です。</p>
+    </div>
+  </div>
+  <ul class="patterns">
+    <li><b>当</b>　当（まさ）に～べし　「～するべきだ」</li>
+    <li><b>宜</b>　宜（よろ）しく～べし　「～するのがよい」</li>
+    <li><b>須</b>　須（すべか）らく～べし　「～する必要がある」</li>
+  </ul>
+</section>
+<section class="panel screen-only" aria-labelledby="practice-title">
+  <h2 id="practice-title">読む順にタップ</h2>
+  <p id="progress"></p>
+  <p>漢字を読む順にタップしましょう。当・宜・須は、読むたびにタップします。</p>
+  <div id="practice-line" class="vertical"></div>
+  <p id="selection" aria-live="polite"></p>
+  <p id="feedback" role="status"></p>
+  <div class="actions">
+    <button type="button" class="action primary" id="check">答え合わせ</button>
+    <button type="button" class="action" id="undo">一つ戻す</button>
+    <button type="button" class="action" id="reset">選び直す</button>
+    <button type="button" class="action" id="next" hidden>次の問題</button>
+  </div>
+</section>
+<section class="print-only" aria-labelledby="worksheet-title">
+  <h2 id="worksheet-title">練習　読む順と書き下し文</h2>
+  <p>漢字の左側に読む順の番号を書きましょう。再読文字には二つ番号を書きます。下の線に書き下し文を書きましょう。</p>
+  <div class="worksheet" id="worksheet"></div>
+</section>
+<section class="print-only answer-sheet" aria-labelledby="answers-title">
+  <h2 id="answers-title">第6講　解答</h2>
+  <div id="answers"></div>
+</section>
+</main>
+<script>
+"use strict";
+
+const example = {"cells":[["当","レ","ニ"],["学","","ブ"]],"repeat":0,"order":[0,1,0],"reading":"当に学ぶべし"};
+const questions = [
+  {"cells":[["当","レ","ニ"],["読","二","ム"],["古","",""],["書","一","ヲ"]],"repeat":0,"order":[0,2,3,1,0],"reading":"当に古書を読むべし","meaning":"古い書物を読むべきだ。","hint":"最初に「当」を「まさに」と読みます。「古書を」から「読」へ返り、最後に「当」を「べし」と読みます。"},
+  {"cells":[["客","","ハ"],["宜","レ","シク"],["休","","ム"]],"repeat":1,"order":[0,1,2,1],"reading":"客は宜しく休むべし","meaning":"客は休むのがよい。","hint":"「客」の次に「宜」を「よろしく」と読みます。「休」を読んで「宜」に戻り、「べし」と読みます。"},
+  {"cells":[["須","レ","ラク"],["待","二","ツ"],["明","",""],["日","一","ヲ"]],"repeat":0,"order":[0,2,3,1,0],"reading":"須らく明日を待つべし","meaning":"明日まで待つ必要がある。","hint":"最初に「須」を「すべからく」と読みます。「明日を」から「待」へ返り、最後に「須」を「べし」と読みます。"}
+];
+const numbers = [..."①②③④⑤⑥"];
+const element = (id) => document.getElementById(id);
+const feedback = element("feedback");
+const next = element("next");
+let questionIndex = 0;
+let selected = [];
+let solved = false;
+
+function span(className, value) {
+  const node = document.createElement("span");
+  node.className = className;
+  node.textContent = value;
+  return node;
+}
+
+function ranksFor(order, index) {
+  return order.flatMap((cell, position) => cell === index ? [numbers[position]] : []).join("\n");
+}
+
+function orderText(sentence, order) {
+  const seen = new Set();
+  return order.map((index, position) => {
+    const glyph = sentence.cells[index][0];
+    const second = seen.has(index);
+    seen.add(index);
+    return numbers[position] + " " + glyph + (second ? "（再読）" : "");
+  }).join(" → ");
+}
+
+function renderLine(container, sentence, mode) {
+  container.replaceChildren();
+  sentence.cells.forEach(([glyph, mark, okuri], index) => {
+    const interactive = mode === "practice";
+    const cell = document.createElement(interactive ? "button" : "div");
+    const rank = span("rank", mode === "answer" ? ranksFor(sentence.order, index) : "");
+    cell.className = "cell";
+    cell.append(span("glyph", glyph), span("mark", mark), span(okuri.length > 2 ? "okuri long" : "okuri", okuri), rank);
+    if (interactive) {
+      cell.type = "button";
+      cell.dataset.cellIndex = index;
+      cell.setAttribute("aria-label", [glyph, mark && "返り点 " + mark, okuri && "送り仮名 " + okuri, index === sentence.repeat && "再読文字"].filter(Boolean).join("、"));
+      cell.addEventListener("click", () => {
+        if (solved) return;
+        const count = selected.filter(position => position === index).length;
+        const limit = index === sentence.repeat ? 2 : 1;
+        if (count >= limit) {
+          feedback.textContent = "この字はすでに" + limit + "回選びました。選び直すときは「一つ戻す」を押してください。";
+          return;
+        }
+        selected.push(index);
+        updateRanks();
+        feedback.textContent = "";
+      });
+    }
+    container.append(cell);
+  });
+}
+
+function updateRanks() {
+  element("practice-line").querySelectorAll("button").forEach((button) => {
+    const rank = ranksFor(selected, Number(button.dataset.cellIndex));
+    button.querySelector(".rank").textContent = rank;
+    button.classList.toggle("picked", rank !== "");
+  });
+  element("selection").textContent = selected.length ? orderText(questions[questionIndex], selected) : "";
+  element("undo").disabled = solved || selected.length === 0;
+}
+
+function startQuestion() {
+  selected = [];
+  solved = false;
+  feedback.textContent = "";
+  next.hidden = true;
+  element("progress").textContent = "問題 " + (questionIndex + 1) + " ／ " + questions.length;
+  renderLine(element("practice-line"), questions[questionIndex], "practice");
+  updateRanks();
+}
+
+element("check").addEventListener("click", () => {
+  const question = questions[questionIndex];
+  if (selected.length < question.order.length) {
+    feedback.textContent = "最後まで読みましょう。再読文字は二度タップします。";
+    return;
+  }
+  if (!question.order.every((index, position) => selected[position] === index)) {
+    feedback.textContent = question.hint;
+    return;
+  }
+  solved = true;
+  updateRanks();
+  const isLast = questionIndex === questions.length - 1;
+  feedback.textContent = "正解！ 書き下し文は「" + question.reading + "」。" + (isLast ? " これで全問終了です。" : "");
+  next.textContent = isLast ? "最初から" : "次の問題";
+  next.hidden = false;
+});
+element("undo").addEventListener("click", () => {
+  selected.pop();
+  feedback.textContent = "";
+  updateRanks();
+  if (element("undo").disabled) element("practice-line").querySelector("button").focus();
+});
+element("reset").addEventListener("click", () => {
+  startQuestion();
+  element("practice-line").querySelector("button").focus();
+});
+next.addEventListener("click", () => {
+  questionIndex = (questionIndex + 1) % questions.length;
+  startQuestion();
+  element("practice-line").querySelector("button").focus();
+});
+
+renderLine(element("example-line"), example, "answer");
+questions.forEach((question, index) => {
+  const section = document.createElement("section");
+  const title = document.createElement("h3");
+  title.textContent = "問 " + (index + 1);
+  const line = document.createElement("div");
+  line.className = "vertical";
+  renderLine(line, question, "worksheet");
+  const writing = document.createElement("p");
+  writing.className = "answer-line";
+  section.append(title, line, writing);
+  element("worksheet").append(section);
+  const answer = document.createElement("p");
+  answer.textContent = "問 " + (index + 1) + "　" +
+    orderText(question, question.order);
+  const solution = document.createElement("div");
+  solution.className = "answer-item";
+  const meaning = document.createElement("p");
+  meaning.textContent = "現代語訳　" + question.meaning;
+  solution.append(answer, span("reading", "書き下し文　" + question.reading), meaning);
+  element("answers").append(solution);
+});
+startQuestion();
+</script>
+</body>
+</html>
+

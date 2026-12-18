@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>江原予備校 漢文 はじめから</title>
+<style>
+:root{--bg:#f7faf8;--paper:#fff;--ink:#152d37;--sub:#5a6f76;--line:#d5e5e0;--teal:#006453;--pale:#e6f4ef;--red:#c62a3a;--redbg:#fdeaec;--gold:#b07a12;--ok:#1d7a4a;--okbg:#e3f4ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Maru Gothic","BIZ UDGothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--teal);color:#fff;padding:18px 16px 0}
+header .in,.wrap{max-width:860px;margin:0 auto}
+.wrap{padding:0 16px 80px}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.2;margin:0 0 4px;font-weight:900}
+.lead{margin:0 0 12px;font-size:14px;opacity:.95}
+.lead a{color:#fff;font-weight:700}
+.groups,.units{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:10px}
+.groups button{border:2px solid rgba(255,255,255,.65);background:transparent;color:#fff;border-radius:10px;padding:5px 14px;font-weight:900;min-height:40px}
+.groups button[aria-selected=true]{background:#fff;color:var(--teal)}
+.units button{display:flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:14px}
+.units button .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.25);font-size:13px}
+.units button[aria-selected=true]{background:#fff;color:var(--teal)}
+.units button[aria-selected=true] .n{background:var(--teal);color:#fff}
+.units button.done .n{background:var(--gold);color:#fff}
+.modes{display:flex;gap:8px;padding:14px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.modes button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 16px;font-weight:700}
+.modes button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.uhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.uhead .no{color:var(--teal);font-weight:900}
+.uhead h2{margin:0;font-size:clamp(22px,4.5vw,30px);font-weight:900}
+.meta{color:var(--sub);font-size:14px;margin:0 0 12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.rule{font-weight:700}
+.ex{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ex .han{font-family:"Noto Serif JP","Yu Mincho",serif;font-size:30px;letter-spacing:.05em}
+.ex .kd{color:var(--teal);font-weight:900}
+.patterns{margin:6px 0 0;padding-left:1.2em}
+.han{font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.big{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;font-weight:900;text-decoration:none}
+.big.sub{background:#fff;color:var(--teal)}
+.status{font-weight:700;color:var(--sub)}
+.status b{color:var(--ok)}
+.qbar{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);font-weight:700}
+.bar{height:8px;background:#e8ece9;border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.bar span{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:12px 0}
+.q .qn{font-size:13px;color:var(--sub);font-weight:700;margin:0}
+.q .qt{font-weight:700;font-size:17px;margin:2px 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px}
+.opts button .k{display:inline-grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#f0f3f1;font-size:13px;font-weight:700}
+.opts button:hover:not(:disabled){border-color:var(--teal)}
+.opts button.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.opts button.wrong{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.opts button:disabled{cursor:default}
+.exp{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#f4f8f6;font-size:15px}
+.exp.ok{border-left:4px solid var(--ok)} .exp.ng{border-left:4px solid var(--red)}
+.result{text-align:center}
+.result .score{font-size:42px;font-weight:900;color:var(--teal);margin:0}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.sum div{background:var(--paper);border:1px solid var(--line);border-radius:14px;text-align:center;padding:10px 4px}
+.sum b{display:block;font-size:28px;color:var(--teal);line-height:1.2}
+.sum span{font-size:13px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--redbg);color:var(--red)}
+td.t{text-align:left}
+td.t a{color:var(--ink);font-weight:700}
+.pbar{display:flex;align-items:center;gap:6px}
+.pbar .bar{flex:1;margin:0}
+.abc{display:flex;gap:4px;justify-content:center}
+.abc button{width:32px;height:32px;border-radius:8px;border:2px solid var(--line);background:#fff;font-weight:900}
+.abc button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.gtitle{color:var(--red);font-weight:900;margin:14px 0 6px;font-size:18px}
+.note{font-size:14px;color:var(--sub)}
+.extra{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:560px){.sum{grid-template-columns:repeat(2,1fr)}th,td{padding:4px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>漢文 はじめから</h1>
+  <p class="lead">🔊めたんの音声と例文で返り点・句形をつかむ → 授業プリントで練習 → 4択でたしかめる。 <a href="#progress">📊 進捗</a>　<a href="saidoku-drill.html">🃏 再読文字ドリル</a></p>
+  <div class="groups" id="groups" role="tablist"></div>
+  <div class="units" id="units" role="tablist"></div>
+</div></header>
+<div class="wrap">
+  <div class="modes" role="tablist">
+    <button id="m-learn" role="tab">解説</button>
+    <button id="m-quiz" role="tab">4択テスト</button>
+    <button id="m-progress" role="tab">進捗</button>
+  </div>
+  <main id="view"></main>
+</div>
+<script>
+"use strict";
+/*__DATA__*/
+const GROUPS = [["返り点",[1,2,3,4,7,8]],["再読文字",[5,6,9]],["返読文字・置き字",[10,11]],["否定",[12,13,14]]];
+const PKEY = "kanbun-progress-v1";
+const KANA = ["ア","イ","ウ","エ"];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key = (no) => "k" + String(no).padStart(2, "0");
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function load() { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } }
+function save(all) { try { localStorage.setItem(PKEY, JSON.stringify(all)); } catch (e) {} }
+function rec(no) { return load()[key(no)] || {}; }
+function setRec(no, patch) { const all = load(); all[key(no)] = Object.assign(all[key(no)] || {}, patch); save(all); }
+function practiceDone(no) { const r = rec(no); return (r.solved || []).length; }
+function percent(no) { const r = rec(no), u = UNIT(no); const p = Math.min(practiceDone(no), 4) / 4 * 50; const q = (r.quizBest || 0) / QUIZ[key(no)].length * 50; return Math.round(p + q); }
+const UNIT = (no) => UNITS.find((u) => u.no === no);
+const groupOf = (no) => GROUPS.findIndex(([, list]) => list.includes(no));
+
+let state = { no: 1, mode: "learn" };
+function fromHash() {
+  const h = location.hash.slice(1);
+  if (h === "progress") { state.mode = "progress"; return; }
+  const m = h.match(/^k(\d\d)(?:-(quiz|learn))?$/);
+  if (m && UNIT(+m[1])) { state.no = +m[1]; state.mode = m[2] || "learn"; }
+}
+function go(no, mode) { state.no = no ?? state.no; state.mode = mode ?? state.mode; history.replaceState(null, "", "#" + (state.mode === "progress" ? "progress" : key(state.no) + (state.mode === "quiz" ? "-quiz" : ""))); render(); window.scrollTo({ top: 0 }); }
+
+function renderTabs() {
+  const gi = groupOf(state.no);
+  $("groups").replaceChildren(...GROUPS.map(([name, list], i) => {
+    const b = document.createElement("button"); b.textContent = name; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(i === gi));
+    b.addEventListener("click", () => go(list[0], state.mode === "progress" ? "learn" : state.mode)); return b;
+  }));
+  $("units").replaceChildren(...GROUPS[gi][1].map((no) => {
+    const u = UNIT(no), b = document.createElement("button");
+    b.innerHTML = `<span class="n">${no}</span>${esc(u.short)}`; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(no === state.no && state.mode !== "progress"));
+    if (percent(no) >= 100) b.classList.add("done");
+    b.addEventListener("click", () => go(no, state.mode === "progress" ? "learn" : state.mode)); return b;
+  }));
+  ["learn","quiz","progress"].forEach((m) => $("m-" + m).setAttribute("aria-selected", String(state.mode === m)));
+}
+
+function head(u) {
+  const r = rec(u.no);
+  return `<div class="uhead"><span class="no">第${u.no}講</span><h2>${esc(u.title)}</h2></div>
+  <p class="meta">${esc(GROUPS[groupOf(u.no)][0])}　｜　練習 ${Math.min(practiceDone(u.no),4)}/4　｜　4択ベスト ${r.quizBest ?? "—"}/${QUIZ[key(u.no)].length}　｜　進み具合 ${percent(u.no)}%</p>`;
+}
+
+function renderLearn() {
+  const u = UNIT(state.no), file = "kanbun-" + String(u.no).padStart(2, "0") + ".html";
+  const done = practiceDone(u.no);
+  $("view").innerHTML = head(u) + `
+  <div class="card"><p class="rule">${esc(u.rule)}</p>
+    <div class="ex"><span class="han">${esc(u.kudashi)}</span><span><span class="kd">意味</span>　${esc(u.meaning)}</span></div>
+    ${u.patterns.length ? "<ul class='patterns'>" + u.patterns.map((p) => "<li>" + p + "</li>").join("") + "</ul>" : ""}
+  </div>
+  <div class="card">
+    <p style="margin:0 0 4px;font-weight:700">🔊 めたんの音声解説（約30秒）</p>
+    <audio controls preload="none" src="audio/kanbun-${String(u.no).padStart(2,"0")}.mp3" style="width:100%"></audio>
+    <p class="note" style="margin:4px 0 0">音声　VOICEVOX:四国めたん</p>
+  </div>
+  <div class="card">
+    <p class="status">${done >= 4 ? "<b>✓ 練習4問をクリアしました</b>" : `練習の進み具合：${done}/4問`}</p>
+    <p class="note" style="margin:0">授業プリントでは、縦書きの例文の漢字をタップすると説明が出ます。読む順にタップする練習4問と、印刷用のワークシートがあります。</p>
+    <div class="btnrow">
+      <a class="big" href="${file}">📄 授業プリントで練習する</a>
+      <button class="big sub" id="to-quiz">✏️ 4択テストへ</button>
+    </div>
+  </div>`;
+  $("to-quiz").addEventListener("click", () => go(null, "quiz"));
+}
+
+function renderQuiz() {
+  const u = UNIT(state.no), list = QUIZ[key(u.no)];
+  const qs = list.map((q) => ({ ...q, order: shuffle(q.c) }));
+  let answered = 0, correct = 0;
+  $("view").innerHTML = head(u) + `<div class="qbar"><span id="qa">答えた数 0 / ${qs.length}問</span><span id="qc">正解 0</span></div><div class="bar"><span id="qb"></span></div><div id="qs"></div><div id="qr"></div>`;
+  qs.forEach((q, i) => {
+    const box = document.createElement("div"); box.className = "q";
+    box.innerHTML = `<p class="qn">第${i + 1}問</p><p class="qt">${esc(q.q)}</p><div class="opts"></div>`;
+    const opts = box.querySelector(".opts");
+    q.order.forEach((opt, j) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.innerHTML = `<span class="k">${KANA[j]}</span><span class="${/[一-龥]/.test(opt) && opt.length < 20 ? "han" : ""}">${esc(opt)}</span>`;
+      b.addEventListener("click", () => {
+        const ok = opt === q.c[0];
+        [...opts.children].forEach((x, k) => { x.disabled = true; if (q.order[k] === q.c[0]) x.classList.add("right"); });
+        if (!ok) b.classList.add("wrong");
+        const e = document.createElement("p"); e.className = "exp " + (ok ? "ok" : "ng");
+        e.textContent = (ok ? "⭕ 正解！ " : "❌ 正解は「" + q.c[0] + "」。 ") + q.e; box.append(e);
+        answered++; if (ok) correct++;
+        $("qa").textContent = `答えた数 ${answered} / ${qs.length}問`; $("qc").textContent = "正解 " + correct;
+        $("qb").style.width = (answered / qs.length * 100) + "%";
+        if (answered === qs.length) finish();
+      });
+      opts.append(b);
+    });
+    $("qs").append(box);
+  });
+  function finish() {
+    const r = rec(u.no), best = Math.max(r.quizBest || 0, correct);
+    setRec(u.no, { quizBest: best, quizLast: correct, quizAt: Date.now() });
+    const next = UNITS.find((x) => x.no === u.no + 1);
+    $("qr").innerHTML = `<div class="card result"><p class="score">${correct} / ${qs.length}</p>
+      <p style="font-weight:700">${correct === qs.length ? "全問正解！ すばらしい！" : correct >= qs.length - 2 ? "よくできました。まちがえた問題の解説を読み直そう。" : "解説と授業プリントで確認してから、もう一度やってみよう。"}</p>
+      <p class="note">ベスト記録 ${best} / ${qs.length}（進捗に記録しました）</p>
+      <div class="btnrow" style="justify-content:center"><button class="big sub" id="again">もう一度（順番を変える）</button>${next ? `<button class="big" id="next">第${next.no}講へ →</button>` : ""}</div></div>`;
+    $("again").addEventListener("click", () => go(null, "quiz"));
+    if (next) $("next").addEventListener("click", () => go(next.no, "learn"));
+    $("qr").scrollIntoView({ behavior: "smooth", block: "center" });
+    renderTabs();
+  }
+}
+
+function renderProgress() {
+  const nos = UNITS.map((u) => u.no);
+  const done = nos.filter((n) => percent(n) >= 100).length, started = nos.filter((n) => percent(n) > 0).length;
+  const aCount = nos.filter((n) => rec(n).feel === "A").length;
+  let html = `<div class="uhead"><h2>📊 講ごとの進捗</h2></div>
+  <p class="note">この端末に記録されます。「進み具合」は、授業プリントの練習（半分）と4択テストのベスト（半分）から出しています。A・B・Cは自分の手ごたえです。</p>
+  <div class="sum"><div><b>${done}</b><span>完了した講</span></div><div><b>${started}</b><span>始めた講</span></div><div><b>${aCount}</b><span>A（自信あり）の講</span></div><div><b>${nos.length}</b><span>全部の講</span></div></div>`;
+  GROUPS.forEach(([name, list]) => {
+    html += `<p class="gtitle">${esc(name)}</p><table><thead><tr><th>講</th><th>練習</th><th>4択</th><th class="hide-s">進み具合</th><th>手ごたえ</th></tr></thead><tbody>` +
+      list.map((no) => { const u = UNIT(no), r = rec(no), p = percent(no);
+        return `<tr><td class="t"><a href="#${key(no)}" data-go="${no}">第${no}講 ${esc(u.title)}</a></td><td>${Math.min(practiceDone(no),4)}/4</td><td>${r.quizBest ?? "—"}${r.quizBest != null ? "/" + QUIZ[key(no)].length : ""}</td>
+        <td class="hide-s"><div class="pbar"><div class="bar"><span style="width:${p}%"></span></div>${p}%</div></td>
+        <td><div class="abc">${["A","B","C"].map((x) => `<button data-feel="${no}" data-v="${x}" class="${r.feel === x ? "on" : ""}">${x}</button>`).join("")}</div></td></tr>`; }).join("") + "</tbody></table>";
+  });
+  html += `<div class="card"><p style="margin:0;font-weight:700">ほかの練習</p><div class="btnrow"><a class="big sub" href="saidoku-drill.html">🃏 再読文字ドリル（4択・カード合わせ）</a></div></div>
+  <p class="note">記録を消したいとき：<button id="reset" class="big sub" style="padding:2px 12px;font-size:13px">進捗をリセット</button></p>`;
+  $("view").innerHTML = html;
+  $("view").querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(+a.dataset.go, "learn"); }));
+  $("view").querySelectorAll("[data-feel]").forEach((b) => b.addEventListener("click", () => { const no = +b.dataset.feel; setRec(no, { feel: rec(no).feel === b.dataset.v ? null : b.dataset.v }); renderProgress(); }));
+  $("reset").addEventListener("click", () => { if (confirm("この端末の進捗をすべて消しますか？")) { localStorage.removeItem(PKEY); render(); } });
+}
+
+function render() { renderTabs(); ({ learn: renderLearn, quiz: renderQuiz, progress: renderProgress })[state.mode](); }
+["learn","quiz","progress"].forEach((m) => $("m-" + m).addEventListener("click", () => go(null, m)));
+window.addEventListener("hashchange", () => { fromHash(); render(); });
+window.addEventListener("pageshow", () => render());
+fromHash(); render();
+</script>
+</body>
+</html>

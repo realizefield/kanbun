@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>江原予備校 漢文 はじめから</title>
+<style>
+:root{--bg:#f7faf8;--paper:#fff;--ink:#152d37;--sub:#5a6f76;--line:#d5e5e0;--teal:#006453;--pale:#e6f4ef;--red:#c62a3a;--redbg:#fdeaec;--gold:#b07a12;--ok:#1d7a4a;--okbg:#e3f4ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Maru Gothic","BIZ UDGothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--teal);color:#fff;padding:18px 16px 0}
+header .in,.wrap{max-width:860px;margin:0 auto}
+.wrap{padding:0 16px 80px}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.2;margin:0 0 4px;font-weight:900}
+.lead{margin:0 0 12px;font-size:14px;opacity:.95}
+.lead a{color:#fff;font-weight:700}
+.groups,.units{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:10px}
+.groups button{border:2px solid rgba(255,255,255,.65);background:transparent;color:#fff;border-radius:10px;padding:5px 14px;font-weight:900;min-height:40px}
+.groups button[aria-selected=true]{background:#fff;color:var(--teal)}
+.units button{display:flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:14px}
+.units button .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.25);font-size:13px}
+.units button[aria-selected=true]{background:#fff;color:var(--teal)}
+.units button[aria-selected=true] .n{background:var(--teal);color:#fff}
+.units button.done .n{background:var(--gold);color:#fff}
+.modes{display:flex;gap:8px;padding:14px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.modes button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 16px;font-weight:700}
+.modes button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.uhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.uhead .no{color:var(--teal);font-weight:900}
+.uhead h2{margin:0;font-size:clamp(22px,4.5vw,30px);font-weight:900}
+.meta{color:var(--sub);font-size:14px;margin:0 0 12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.rule{font-weight:700}
+.ex{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ex .han{font-family:"Noto Serif JP","Yu Mincho",serif;font-size:30px;letter-spacing:.05em}
+.ex .kd{color:var(--teal);font-weight:900}
+.patterns{margin:6px 0 0;padding-left:1.2em}
+.han{font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.big{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;font-weight:900;text-decoration:none}
+.big.sub{background:#fff;color:var(--teal)}
+.status{font-weight:700;color:var(--sub)}
+.status b{color:var(--ok)}
+.qbar{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);font-weight:700}
+.bar{height:8px;background:#e8ece9;border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.bar span{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:12px 0}
+.q .qn{font-size:13px;color:var(--sub);font-weight:700;margin:0}
+.q .qt{font-weight:700;font-size:17px;margin:2px 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px}
+.opts button .k{display:inline-grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#f0f3f1;font-size:13px;font-weight:700}
+.opts button:hover:not(:disabled){border-color:var(--teal)}
+.opts button.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.opts button.wrong{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.opts button:disabled{cursor:default}
+.exp{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#f4f8f6;font-size:15px}
+.exp.ok{border-left:4px solid var(--ok)} .exp.ng{border-left:4px solid var(--red)}
+.result{text-align:center}
+.result .score{font-size:42px;font-weight:900;color:var(--teal);margin:0}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.sum div{background:var(--paper);border:1px solid var(--line);border-radius:14px;text-align:center;padding:10px 4px}
+.sum b{display:block;font-size:28px;color:var(--teal);line-height:1.2}
+.sum span{font-size:13px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--redbg);color:var(--red)}
+td.t{text-align:left}
+td.t a{color:var(--ink);font-weight:700}
+.pbar{display:flex;align-items:center;gap:6px}
+.pbar .bar{flex:1;margin:0}
+.abc{display:flex;gap:4px;justify-content:center}
+.abc button{width:32px;height:32px;border-radius:8px;border:2px solid var(--line);background:#fff;font-weight:900}
+.abc button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.gtitle{color:var(--red);font-weight:900;margin:14px 0 6px;font-size:18px}
+.note{font-size:14px;color:var(--sub)}
+.extra{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:560px){.sum{grid-template-columns:repeat(2,1fr)}th,td{padding:4px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>漢文 はじめから</h1>
+  <p class="lead">🔊めたんの音声と例文で返り点・句形をつかむ → 授業プリントで練習 → 4択でたしかめる。 <a href="#progress">📊 進捗</a>　<a href="saidoku-drill.html">🃏 再読文字ドリル</a></p>
+  <div class="groups" id="groups" role="tablist"></div>
+  <div class="units" id="units" role="tablist"></div>
+</div></header>
+<div class="wrap">
+  <div class="modes" role="tablist">
+    <button id="m-learn" role="tab">解説</button>
+    <button id="m-quiz" role="tab">4択テスト</button>
+    <button id="m-progress" role="tab">進捗</button>
+  </div>
+  <main id="view"></main>
+</div>
+<script>
+"use strict";
+const UNITS = [{"no": 1, "title": "レ点で読む順番を変える", "short": "レ点", "rule": "レ点が付いた字は、すぐ下の字を読んでから読みます。", "kudashi": "知らず", "meaning": "知らない", "patterns": []}, {"no": 2, "title": "一二点で離れた字に返る", "short": "一二点", "rule": "「二」の字は読むのを待ち、「一」の字まで読んだら「二」の字に返ります。", "kudashi": "漢文を読む", "meaning": "漢文を読む", "patterns": []}, {"no": 3, "title": "上下点でさらに上の字に返る", "short": "上下点", "rule": "内側の「一」から「二」へ返って読み、そのあと「上」から「下」へ返ります。", "kudashi": "漢文を読む者有り", "meaning": "漢文を読む人がいる", "patterns": []}, {"no": 4, "title": "レ点と一二点を組み合わせる", "short": "一レ点", "rule": "一点とレ点が同じ字に付くと「一レ点」です。先にレ点の指示に従います。", "kudashi": "人の言ふ所を聞く", "meaning": "人の言うことを聞く", "patterns": []}, {"no": 5, "title": "再読文字「未」と「将」", "short": "未・将", "rule": "一度目はその字に来たときに読み、二度目は返り点に従って戻って読みます。", "kudashi": "未だ成らず", "meaning": "まだできあがらない", "patterns": ["<b>未</b>　未（いま）だ～ず　「まだ～しない」", "<b>将</b>　将（まさ）に～んとす　「今にも～しようとする」"]}, {"no": 6, "title": "再読文字「当・宜・須」", "short": "当・宜・須", "rule": "当・宜・須は、一度目の読み方がそれぞれ異なります。二度目は、どれも「べし」と読みます。", "kudashi": "当に学ぶべし", "meaning": "学ぶべきだ", "patterns": ["<b>当</b>　当（まさ）に～べし　「～するべきだ」", "<b>宜</b>　宜（よろ）しく～べし　「～するのがよい」", "<b>須</b>　須（すべか）らく～べし　「～する必要がある」"]}, {"no": 7, "title": "上中下点で二段階に返る", "short": "上中下点", "rule": "一二点の組を先に読みます。上点の字まで読んだら、中点、下点の順に返ります。", "kudashi": "私情を以て公法を乱さず", "meaning": "自分の個人的な感情で、国の法を乱さない", "patterns": []}, {"no": 8, "title": "竪点（｜）でつないだ熟語に返る", "short": "竪点", "rule": "熟語に返って読むときは、字と字の間に竪点（たててん）を入れ、最初の字に返り点を付けます。", "kudashi": "士卒を慰労す", "meaning": "兵士たちをねぎらう", "patterns": []}, {"no": 9, "title": "再読文字「且・応・猶・盍」", "short": "且・応・猶・盍", "rule": "且・応・猶・盍も、一度目はその字に来たときに読み、二度目は返り点に従って戻って読みます。", "kudashi": "且に死せんとす", "meaning": "今にも死にそうだ", "patterns": ["<b>且</b>　且（まさ）に～んとす　「今にも～しようとする」（将と同じ）", "<b>応</b>　応（まさ）に～べし　「きっと～だろう」", "<b>猶</b>　猶（な）ほ～のごとし　「ちょうど～のようだ」", "<b>盍</b>　盍（なん）ぞ～ざる　「どうして～しないのか（～したらどうか）」"]}, {"no": 10, "title": "返読文字（下から返って読む字）", "short": "返読文字", "rule": "有・無・多・少・難・易・可・所などの字は、下の字を先に読んでから返って読みます。こうした字を返読文字といいます。", "kudashi": "人無し", "meaning": "人がいない", "patterns": ["<b>有・無</b>　～有り・～無し", "<b>多・少</b>　～多し・～少なし", "<b>難・易</b>　～し難し・～し易し", "<b>可</b>　～べし", "<b>所</b>　～する所（～すること・もの）"]}, {"no": 11, "title": "置き字（読まない字）", "short": "置き字", "rule": "而・於・于・乎・矣・焉などは、訓読するときに読まない字です。これを置き字といいます。書き下し文にも書きません。", "kudashi": "学びて時に之を習ふ", "meaning": "学んで、機会があるたびにそれを復習する", "patterns": ["<b>而</b>　接続（～して・～けれども）。上の字の送り仮名「テ」「ドモ」で表す", "<b>於・于・乎</b>　場所・対象・比較（～に・～を・～より）。下の字の送り仮名で表す", "<b>矣・焉</b>　文末で断定・強調。読まない"]}, {"no": 12, "title": "否定形（不・非・無・勿）", "short": "否定・禁止", "rule": "不・弗は「ず」、非は「あらず」、無・莫は「なし」と読み、打ち消しを表します。勿・毋は「なかれ」と読み、禁止（～するな）を表します。", "kudashi": "過ちては則ち改むるに憚ること勿かれ", "meaning": "過ちをおかしたら、ためらわずに改めなさい", "patterns": ["<b>不・弗</b>　～ず　「～しない」", "<b>非</b>　～に非ず　「～ではない」", "<b>無・莫</b>　～無し　「～がない」", "<b>勿・毋</b>　～（する）こと勿かれ　「～するな」"]}, {"no": 13, "title": "二重否定", "short": "二重否定", "rule": "否定の字が二つ重なると、「～しないものはない」＝「必ず～する」という強い肯定になります。", "kudashi": "知らざるは無し", "meaning": "知らないものはない（何でも知っている）", "patterns": ["<b>無不～</b>　～ざるは無し　「～しないものはない」", "<b>非不～</b>　～ざるに非ず　「～しないのではない」", "<b>不可不～</b>　～ざるべからず　「～しなければならない」", "<b>莫不～</b>　～ざるは莫し　「～しないものはない」"]}, {"no": 14, "title": "部分否定と全部否定", "short": "部分否定", "rule": "「不＋常・必・倶・復」のように否定の字が先にくると部分否定（いつも～とは限らない）、「常・必・倶・復＋不」のように後にくると全部否定（いつも～しない）になります。", "kudashi": "伯楽は常には有らず", "meaning": "伯楽（名馬を見分ける名人）は、いつもいるとは限らない", "patterns": ["<b>不常～</b>　常には～ず　「いつも～するとは限らない」（部分否定）", "<b>常不～</b>　常に～ず　「いつも～しない」（全部否定）", "<b>不必～</b>　必ずしも～ず　「必ず～するとは限らない」", "<b>不倶～</b>　倶には～ず　「両方とも～するとは限らない」"]}];
+const QUIZ = {
+k01:[
+ {q:"「不レ知」の書き下し文は？",c:["知らず","不知","知らずや","不ず知る"],e:"レ点がついた「不」は、下の「知」を読んでから返ります。不は「ず」と読み、ひらがなで書きます。"},
+ {q:"レ点の働きとして正しいものは？",c:["すぐ下の一字を読んでから、その字に返る","二字以上離れた字に返る","その字を読まない","その字を二度読む"],e:"レ点は、すぐ下の一字から一字だけ返る印です。"},
+ {q:"「読レ書」を読む順番は？",c:["書 → 読","読 → 書","書だけ読む","読だけ読む"],e:"「読」にレ点があるので、下の「書」を先に読みます。「書を読む」。"},
+ {q:"送り仮名は書き下し文でどう書く？",c:["ひらがなで書く","カタカナのまま書く","書かない","漢字に直す"],e:"送り仮名はカタカナで小さく書かれていますが、書き下し文ではひらがなにします。"},
+ {q:"「吾不レ知」の書き下し文は？",c:["吾は知らず","知らず吾は","吾知らず不","不吾は知る"],e:"「吾は」を読んだあと、「知ら」→「ず」とレ点で返ります。"},
+ {q:"「不レ見」の意味は？",c:["見ない","見る","見よ","見せる"],e:"「不」は打ち消し（～ない）。「見ず」＝見ない。"}],
+k02:[
+ {q:"一二点の読み方として正しいものは？",c:["一の字まで読んだら、二の字に返る","二の字から先に読む","一の字は読まない","二の字は二度読む"],e:"二のついた字は後回し。一のついた字まで読んだら二の字に返ります。"},
+ {q:"「読二漢文一」の書き下し文は？",c:["漢文を読む","読む漢文を","漢文読む","読漢文"],e:"漢 → 文（一）→ 読（二）の順です。"},
+ {q:"「登二高山一」の読む順番は？",c:["高 → 山 → 登","登 → 高 → 山","山 → 高 → 登","高 → 登 → 山"],e:"「山」の一点まで読んでから「登」の二点に返ります。"},
+ {q:"一二点を使うのはどんなとき？",c:["二字以上離れた上の字に返るとき","すぐ下の一字から返るとき","字を二度読むとき","字を読まないとき"],e:"一字だけ返るときはレ点、二字以上離れているときは一二点を使います。"},
+ {q:"「吾聞二鳥声一」の書き下し文は？",c:["吾は鳥の声を聞く","吾は聞く鳥の声を","鳥の声を吾は聞く","吾鳥声を聞く"],e:"吾 → 鳥 → 声（一）→ 聞（二）。"},
+ {q:"一二点に「三」がつくとき、読む順は？",c:["一 → 二 → 三","三 → 二 → 一","二 → 一 → 三","一 → 三 → 二"],e:"数字の小さい順に返ります。"}],
+k03:[
+ {q:"上下点はどんなときに使う？",c:["一二点をはさんで、さらに上の字に返るとき","すぐ下の一字から返るとき","読まない字を示すとき","再読文字を示すとき"],e:"一二点の外側から返るときに上下点を使います。"},
+ {q:"上下点と一二点が両方あるとき、先に読むのは？",c:["一二点の組","上下点の組","上から順にすべて","下点の字"],e:"内側の一二点の組を先に読み、そのあと上点 → 下点と返ります。"},
+ {q:"「有下読二漢文一者上」の書き下し文は？",c:["漢文を読む者有り","有る漢文を読む者","漢文を読む有る者","者有り漢文を読む"],e:"漢 → 文 → 読 → 者（上）→ 有（下）。"},
+ {q:"上・中・下点のうち、最後に読むのは？",c:["下点の字","上点の字","中点の字","どれでもよい"],e:"上 → 中 → 下の順に返り、下点の字が最後です。"},
+ {q:"「無下知二其名一者上」の意味は？",c:["その名前を知っている人はいない","その名前を知らない人がいる","その名前を知っている人がいる","名前のない人を知る"],e:"「其の名を知る者無し」＝その名を知っている人はいない。"},
+ {q:"「有下自二遠方一来者上」の書き下し文は？",c:["遠方より来たる者有り","自ら遠方に来たる者有り","遠方に有りて来たる者","有る者遠方より来たる"],e:"遠 → 方 → 自（より）→ 来 → 者 → 有。"}],
+k04:[
+ {q:"一レ点がついた字はどう読む？",c:["まずレ点に従い、下の字から返る。そのあと二点の字へ","まず二点の字へ返る","その字は読まない","その字を二度読む"],e:"一レ点は、先にレ点の働き、次に一点の働きをします。"},
+ {q:"「聞二人所一レ言」の書き下し文は？",c:["人の言ふ所を聞く","人の所を言ひて聞く","言ふ人の所を聞く","聞く人の言ふ所"],e:"人 → 言 → 所（一レ）→ 聞（二）。"},
+ {q:"「不レ見二白雲一」の読む順は？",c:["白 → 雲 → 見 → 不","不 → 見 → 白 → 雲","見 → 白 → 雲 → 不","白 → 見 → 雲 → 不"],e:"雲（一）から見（二）へ、そしてレ点の不へ返ります。"},
+ {q:"上レ点の働きは？",c:["レ点で返ったあと、下点の字へ返る","上点の字を読まない","レ点を無視する","上点の字を二度読む"],e:"上レ点は、レ点の働きのあと上点の働きをします。"},
+ {q:"「知二師所一レ好」の意味は？",c:["先生の好きなものを知る","先生を好きな人を知る","先生が知っていることを好む","先生に好かれる所を知る"],e:"「師の好む所を知る」。所＝～すること・もの。"},
+ {q:"「レ」と「一」が同じ字につくとき、書き方は？",c:["一レ（一とレを並べる）","一だけ書く","レだけ書く","二レと書く"],e:"一とレを並べて「一レ点」と書きます。"}],
+k05:[
+ {q:"「未」の読み方は？",c:["いまだ～ず","まさに～んとす","まさに～べし","なほ～のごとし"],e:"未は「いまだ～ず」。意味は「まだ～しない」。"},
+ {q:"「将」の意味は？",c:["今にも～しようとする","まだ～しない","～するべきだ","～するのがよい"],e:"将は「まさに～んとす」＝今にも～しようとする。"},
+ {q:"再読文字とは？",c:["一つの字を二度読む字","読まない字","必ず下から返る字","二字で一語になる字"],e:"一度目はその場で、二度目は返り点で戻って読みます。"},
+ {q:"「未レ成」の書き下し文は？",c:["未だ成らず","未だ成る","成らず未だ","未だ成らんとす"],e:"一度目「未だ」、成ら、二度目「ず」。"},
+ {q:"書き下し文で、再読文字の二度目の読みはどう書く？",c:["ひらがなで書く","漢字で書く","カタカナで書く","書かない"],e:"二度目は助動詞などなので、ひらがなで書きます。"},
+ {q:"「鳥将レ飛」の書き下し文は？",c:["鳥は将に飛ばんとす","鳥は将に飛ぶべし","鳥は未だ飛ばず","鳥将に飛ぶ"],e:"将＝まさに～んとす。「飛ばんとす」。"}],
+k06:[
+ {q:"「当」の読み方は？",c:["まさに～べし","よろしく～べし","すべからく～べし","まさに～んとす"],e:"当は「まさに～べし」＝当然～すべきだ。"},
+ {q:"「宜」の意味は？",c:["～するのがよい","～する必要がある","今にも～しようとする","まだ～しない"],e:"宜は「よろしく～べし」＝～するのがよい。"},
+ {q:"「須」の読み方は？",c:["すべからく～べし","まさに～べし","よろしく～べし","なんぞ～ざる"],e:"須は「すべからく～べし」＝～する必要がある。"},
+ {q:"当・宜・須に共通する二度目の読みは？",c:["べし","ず","んとす","ごとし"],e:"三つとも二度目は「べし」です。"},
+ {q:"「当レ学」の書き下し文は？",c:["当に学ぶべし","当に学ばんとす","当に学ばず","学ぶべし当に"],e:"一度目「当に」、学ぶ、二度目「べし」。"},
+ {q:"「須レ待二明日一」の意味は？",c:["明日まで待つ必要がある","明日を待つのがよい","明日まで待たない","今にも明日になる"],e:"須らく明日を待つべし＝待つ必要がある。"}],
+k07:[
+ {q:"上中下点で、上点の字を読んだ次に読むのは？",c:["中点の字","下点の字","一点の字","二点の字"],e:"上 → 中 → 下の順に返ります。"},
+ {q:"「不下以二私情一乱中公法上」の書き下し文は？",c:["私情を以て公法を乱さず","私情を乱して公法を以てせず","公法を以て私情を乱さず","私情を以て乱さず公法を"],e:"私 → 情 → 以 → 公 → 法（上）→ 乱（中）→ 不（下）。"},
+ {q:"上中下点と一二点があるとき、先に読み終えるのは？",c:["一二点の組","上中下点の組","どちらでもよい","下点の字"],e:"内側の一二点の組を先に読みます。"},
+ {q:"「勿下以二悪小一為中之上」の意味は？",c:["悪いことが小さいからといって、それをしてはいけない","小さな悪いことをしなさい","悪いことは小さいうちにやめられる","悪いことをする人は小さい"],e:"悪の小なるを以て之を為すこと勿かれ（三国志の劉備のことば）。"},
+ {q:"返り点の中で、いちばん外側（大きく返る）のは？",c:["上中下点","一二点","レ点","竪点"],e:"レ点 → 一二点 → 上下点の順に、外側の大きな返りを表します。"},
+ {q:"「人不下以二私恩一害中公義上」で最後に読む字は？",c:["不","人","以","害"],e:"下点の「不」が最後です。「人は私恩を以て公義を害せず」。"}],
+k08:[
+ {q:"竪点（｜）は何を表す？",c:["二字が熟語としてつながっていること","その字を読まないこと","その字を二度読むこと","句の切れ目"],e:"熟語に返るときに、字と字の間に竪点を入れます。"},
+ {q:"熟語に返るとき、返り点はどこにつける？",c:["熟語の最初の字","熟語の最後の字","両方の字","返り点はつけない"],e:"竪点でつないだ熟語の最初の字（左側）に返り点をつけます。"},
+ {q:"「慰二‐労士卒一」の書き下し文は？",c:["士卒を慰労す","慰労して士卒","士卒を慰めて労す","労を士卒に慰む"],e:"士 → 卒（一）→ 慰労（二）。"},
+ {q:"「奨二‐励学問一」の意味は？",c:["学問をするようにすすめはげます","学問をやめさせる","学問がよくできる","学問を習いに行く"],e:"学問を奨励す。"},
+ {q:"「賞二‐賛其功一」の読む順は？",c:["其 → 功 → 賞 → 賛","賞 → 賛 → 其 → 功","其 → 賞 → 功 → 賛","功 → 其 → 賞 → 賛"],e:"其の功を → 賞賛す。"},
+ {q:"竪点でつないだ二字は、どう読む？",c:["続けて一語として読む","一字ずつ離れて読む","上の字だけ読む","下の字から読む"],e:"熟語なので、二字を続けて読みます（例：慰労す）。"}],
+k09:[
+ {q:"「且」の読み方は？",c:["まさに～んとす","まさに～べし","なほ～のごとし","いまだ～ず"],e:"且は将と同じ「まさに～んとす」。"},
+ {q:"「応」の意味は？",c:["きっと～だろう","今にも～しようとする","～するのがよい","まだ～しない"],e:"応は「まさに～べし」＝きっと～だろう。"},
+ {q:"「猶」の読み方は？",c:["なほ～のごとし","なんぞ～ざる","よろしく～べし","すべからく～べし"],e:"猶は「なほ～のごとし」＝ちょうど～のようだ。"},
+ {q:"「盍」の意味は？",c:["どうして～しないのか","ちょうど～のようだ","きっと～だろう","～する必要がある"],e:"盍は「なんぞ～ざる」＝どうして～しないのか（～したらどうか）。"},
+ {q:"「盍レ帰」の書き下し文は？",c:["盍ぞ帰らざる","盍ぞ帰るべし","盍ぞ帰らんとす","帰らざる盍ぞ"],e:"一度目「盍ぞ」、帰ら、二度目「ざる」。"},
+ {q:"「人生猶レ夢」の書き下し文は？",c:["人生は猶ほ夢のごとし","人生は猶ほ夢ならず","人生は夢のごとく猶ほ","人生猶ほ夢べし"],e:"猶ほ～のごとし。"}],
+k10:[
+ {q:"返読文字とは？",c:["必ず下の字から返って読む字","読まない字","二度読む字","熟語をつなぐ字"],e:"有・無・多・少・難・易・可・所など、下から返って読む字です。"},
+ {q:"次のうち返読文字は？",c:["無","而","矣","未"],e:"無は返読文字。而・矣は置き字、未は再読文字です。"},
+ {q:"「無レ人」の書き下し文は？",c:["人無し","無き人","無し人","人に無し"],e:"人を先に読んで、無しへ返ります。"},
+ {q:"「難レ読」の意味は？",c:["読むのが難しい","読みやすい","読んではいけない","読まない"],e:"読み難し＝読むのが難しい。"},
+ {q:"「所」の読み方と意味は？",c:["～する所（～すること・もの）","～するな","まだ～しない","～のようだ"],e:"所は下の動詞から返り、「～するもの・こと」の意味になります。"},
+ {q:"「多レ山」の書き下し文は？",c:["山多し","多き山","多し山","山に多し"],e:"山を先に読み、多しへ返ります。"}],
+k11:[
+ {q:"置き字とは？",c:["訓読するときに読まない字","二度読む字","必ず下から返る字","熟語をつなぐ字"],e:"而・於・于・乎・矣・焉などは読みません。"},
+ {q:"次のうち置き字は？",c:["於","無","未","所"],e:"於は置き字。無・所は返読文字、未は再読文字です。"},
+ {q:"「学而時習レ之」の書き下し文は？",c:["学びて時に之を習ふ","学び而時に之を習ふ","学びて時に習ふ之を","学ぶ時に之を習ふ"],e:"而は読みません。上の送り仮名「て」が働きを表します。"},
+ {q:"「良薬苦二於口一」の書き下し文は？",c:["良薬は口に苦し","良薬は口於苦し","良薬は苦く口に","良薬口を苦しむ"],e:"於は置き字。口の送り仮名「に」で表します。"},
+ {q:"比較を表す置き字「於」を含む「苛政猛二於虎一」の意味は？",c:["きびしい政治は虎よりもおそろしい","虎はきびしい政治をする","虎がきびしい政治をおそれる","きびしい政治で虎をとらえる"],e:"苛政は虎よりも猛なり（礼記）。"},
+ {q:"文末の「矣」は書き下し文でどうする？",c:["書かない","「なり」と書く","「や」と書く","漢字のまま書く"],e:"文末の矣・焉は置き字なので、書き下し文には書きません。"}],
+k12:[
+ {q:"「非」の読み方は？",c:["あらず","なし","なかれ","ず"],e:"非は「～に非ず」＝～ではない。"},
+ {q:"禁止（～するな）を表す字は？",c:["勿","非","不","無"],e:"勿・毋は「なかれ」と読み、禁止を表します。"},
+ {q:"「勿レ言」の書き下し文は？",c:["言ふこと勿かれ","言はず","言ふこと無し","言ふに非ず"],e:"勿は「～すること勿かれ」。"},
+ {q:"「不」の読み方は？",c:["ず","なし","あらず","なかれ"],e:"不・弗は「ず」と読み、打ち消しを表します。"},
+ {q:"「己所レ不レ欲、勿レ施二於人一」の意味は？",c:["自分がしてほしくないことは、人にしてはいけない","自分がしたいことを人にもさせなさい","人が欲しがるものは自分も欲しい","人にしてもらったことは返しなさい"],e:"己の欲せざる所は、人に施すこと勿かれ（論語）。"},
+ {q:"「無・莫」の読み方は？",c:["なし","ず","あらず","なかれ"],e:"無・莫は「なし」と読みます。"}],
+k13:[
+ {q:"二重否定とは？",c:["否定を二回重ねて、強い肯定を表す形","否定を二回くり返して強く否定する形","否定の字を読まない形","否定と疑問を組み合わせた形"],e:"「～しないものはない」＝必ず～する、という強い肯定になります。"},
+ {q:"「無レ不レ知」の書き下し文は？",c:["知らざるは無し","知らず無し","知ること無し","知らざるに非ず"],e:"知ら → ざるは → 無し。"},
+ {q:"「不レ可レ不レ学」の意味は？",c:["学ばなければならない","学んではいけない","学ぶ必要はない","学ぶことができない"],e:"学ばざるべからず＝学ばなければならない。"},
+ {q:"「非レ不レ能」の書き下し文は？",c:["能はざるに非ず","能はずに非ず","能ふに非ず","能はざるは無し"],e:"能は → ざるに → 非ず（できないのではない）。"},
+ {q:"「莫レ不レ喜」の意味は？",c:["喜ばない者はいない","喜ぶ者はいない","喜んではいけない","喜ぶとは限らない"],e:"喜ばざるは莫し＝みんな喜ぶ。"},
+ {q:"「無二人不一レ知」の書き下し文は？",c:["人として知らざるは無し","人の知らざるは無し","人知らずして無し","知らざる人無し"],e:"人として → 知ら → ざるは → 無し。"}],
+k14:[
+ {q:"部分否定はどちら？",c:["不常～（常には～ず）","常不～（常に～ず）","どちらも部分否定","どちらも全部否定"],e:"否定の字が先にくると部分否定です。"},
+ {q:"「常不レ有」の意味は？",c:["いつもいない","いつもいるとは限らない","いつもいる","いないとは限らない"],e:"常に有らず＝全部否定。"},
+ {q:"「伯楽不二常有一」の書き下し文は？",c:["伯楽は常には有らず","伯楽は常に有らず","伯楽は有らず常に","伯楽常に有り"],e:"部分否定は「常には」と、「は」をつけて読みます。"},
+ {q:"「不二必勝一」の意味は？",c:["必ず勝つとは限らない","決して勝たない","必ず勝つ","勝たないとは限らない"],e:"必ずしも勝たず＝部分否定。"},
+ {q:"部分否定の読みの目印は？",c:["送り仮名の「は」「しも」","送り仮名の「を」","レ点がつくこと","置き字があること"],e:"常には・倶には・必ずしも、のように「は」「しも」がつきます。"},
+ {q:"「必不レ勝」の書き下し文は？",c:["必ず勝たず","必ずしも勝たず","勝たず必ず","必ず勝つべし"],e:"必が先なので全部否定。「必ず勝たず」＝決して勝たない。"}]
+};
+
+const GROUPS = [["返り点",[1,2,3,4,7,8]],["再読文字",[5,6,9]],["返読文字・置き字",[10,11]],["否定",[12,13,14]]];
+const PKEY = "kanbun-progress-v1";
+const KANA = ["ア","イ","ウ","エ"];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key = (no) => "k" + String(no).padStart(2, "0");
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function load() { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } }
+function save(all) { try { localStorage.setItem(PKEY, JSON.stringify(all)); } catch (e) {} }
+function rec(no) { return load()[key(no)] || {}; }
+function setRec(no, patch) { const all = load(); all[key(no)] = Object.assign(all[key(no)] || {}, patch); save(all); }
+function practiceDone(no) { const r = rec(no); return (r.solved || []).length; }
+function percent(no) { const r = rec(no), u = UNIT(no); const p = Math.min(practiceDone(no), 4) / 4 * 50; const q = (r.quizBest || 0) / QUIZ[key(no)].length * 50; return Math.round(p + q); }
+const UNIT = (no) => UNITS.find((u) => u.no === no);
+const groupOf = (no) => GROUPS.findIndex(([, list]) => list.includes(no));
+
+let state = { no: 1, mode: "learn" };
+function fromHash() {
+  const h = location.hash.slice(1);
+  if (h === "progress") { state.mode = "progress"; return; }
+  const m = h.match(/^k(\d\d)(?:-(quiz|learn))?$/);
+  if (m && UNIT(+m[1])) { state.no = +m[1]; state.mode = m[2] || "learn"; }
+}
+function go(no, mode) { state.no = no ?? state.no; state.mode = mode ?? state.mode; history.replaceState(null, "", "#" + (state.mode === "progress" ? "progress" : key(state.no) + (state.mode === "quiz" ? "-quiz" : ""))); render(); window.scrollTo({ top: 0 }); }
+
+function renderTabs() {
+  const gi = groupOf(state.no);
+  $("groups").replaceChildren(...GROUPS.map(([name, list], i) => {
+    const b = document.createElement("button"); b.textContent = name; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(i === gi));
+    b.addEventListener("click", () => go(list[0], state.mode === "progress" ? "learn" : state.mode)); return b;
+  }));
+  $("units").replaceChildren(...GROUPS[gi][1].map((no) => {
+    const u = UNIT(no), b = document.createElement("button");
+    b.innerHTML = `<span class="n">${no}</span>${esc(u.short)}`; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(no === state.no && state.mode !== "progress"));
+    if (percent(no) >= 100) b.classList.add("done");
+    b.addEventListener("click", () => go(no, state.mode === "progress" ? "learn" : state.mode)); return b;
+  }));
+  ["learn","quiz","progress"].forEach((m) => $("m-" + m).setAttribute("aria-selected", String(state.mode === m)));
+}
+
+function head(u) {
+  const r = rec(u.no);
+  return `<div class="uhead"><span class="no">第${u.no}講</span><h2>${esc(u.title)}</h2></div>
+  <p class="meta">${esc(GROUPS[groupOf(u.no)][0])}　｜　練習 ${Math.min(practiceDone(u.no),4)}/4　｜　4択ベスト ${r.quizBest ?? "—"}/${QUIZ[key(u.no)].length}　｜　進み具合 ${percent(u.no)}%</p>`;
+}
+
+function renderLearn() {
+  const u = UNIT(state.no), file = "kanbun-" + String(u.no).padStart(2, "0") + ".html";
+  const done = practiceDone(u.no);
+  $("view").innerHTML = head(u) + `
+  <div class="card"><p class="rule">${esc(u.rule)}</p>
+    <div class="ex"><span class="han">${esc(u.kudashi)}</span><span><span class="kd">意味</span>　${esc(u.meaning)}</span></div>
+    ${u.patterns.length ? "<ul class='patterns'>" + u.patterns.map((p) => "<li>" + p + "</li>").join("") + "</ul>" : ""}
+  </div>
+  <div class="card">
+    <p style="margin:0 0 4px;font-weight:700">🔊 めたんの音声解説（約30秒）</p>
+    <audio controls preload="none" src="audio/kanbun-${String(u.no).padStart(2,"0")}.mp3" style="width:100%"></audio>
+    <p class="note" style="margin:4px 0 0">音声　VOICEVOX:四国めたん</p>
+  </div>
+  <div class="card">
+    <p class="status">${done >= 4 ? "<b>✓ 練習4問をクリアしました</b>" : `練習の進み具合：${done}/4問`}</p>
+    <p class="note" style="margin:0">授業プリントでは、縦書きの例文の漢字をタップすると説明が出ます。読む順にタップする練習4問と、印刷用のワークシートがあります。</p>
+    <div class="btnrow">
+      <a class="big" href="${file}">📄 授業プリントで練習する</a>
+      <button class="big sub" id="to-quiz">✏️ 4択テストへ</button>
+    </div>
+  </div>`;
+  $("to-quiz").addEventListener("click", () => go(null, "quiz"));
+}
+
+function renderQuiz() {
+  const u = UNIT(state.no), list = QUIZ[key(u.no)];
+  const qs = list.map((q) => ({ ...q, order: shuffle(q.c) }));
+  let answered = 0, correct = 0;
+  $("view").innerHTML = head(u) + `<div class="qbar"><span id="qa">答えた数 0 / ${qs.length}問</span><span id="qc">正解 0</span></div><div class="bar"><span id="qb"></span></div><div id="qs"></div><div id="qr"></div>`;
+  qs.forEach((q, i) => {
+    const box = document.createElement("div"); box.className = "q";
+    box.innerHTML = `<p class="qn">第${i + 1}問</p><p class="qt">${esc(q.q)}</p><div class="opts"></div>`;
+    const opts = box.querySelector(".opts");
+    q.order.forEach((opt, j) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.innerHTML = `<span class="k">${KANA[j]}</span><span class="${/[一-龥]/.test(opt) && opt.length < 20 ? "han" : ""}">${esc(opt)}</span>`;
+      b.addEventListener("click", () => {
+        const ok = opt === q.c[0];
+        [...opts.children].forEach((x, k) => { x.disabled = true; if (q.order[k] === q.c[0]) x.classList.add("right"); });
+        if (!ok) b.classList.add("wrong");
+        const e = document.createElement("p"); e.className = "exp " + (ok ? "ok" : "ng");
+        e.textContent = (ok ? "⭕ 正解！ " : "❌ 正解は「" + q.c[0] + "」。 ") + q.e; box.append(e);
+        answered++; if (ok) correct++;
+        $("qa").textContent = `答えた数 ${answered} / ${qs.length}問`; $("qc").textContent = "正解 " + correct;
+        $("qb").style.width = (answered / qs.length * 100) + "%";
+        if (answered === qs.length) finish();
+      });
+      opts.append(b);
+    });
+    $("qs").append(box);
+  });
+  function finish() {
+    const r = rec(u.no), best = Math.max(r.quizBest || 0, correct);
+    setRec(u.no, { quizBest: best, quizLast: correct, quizAt: Date.now() });
+    const next = UNITS.find((x) => x.no === u.no + 1);
+    $("qr").innerHTML = `<div class="card result"><p class="score">${correct} / ${qs.length}</p>
+      <p style="font-weight:700">${correct === qs.length ? "全問正解！ すばらしい！" : correct >= qs.length - 2 ? "よくできました。まちがえた問題の解説を読み直そう。" : "解説と授業プリントで確認してから、もう一度やってみよう。"}</p>
+      <p class="note">ベスト記録 ${best} / ${qs.length}（進捗に記録しました）</p>
+      <div class="btnrow" style="justify-content:center"><button class="big sub" id="again">もう一度（順番を変える）</button>${next ? `<button class="big" id="next">第${next.no}講へ →</button>` : ""}</div></div>`;
+    $("again").addEventListener("click", () => go(null, "quiz"));
+    if (next) $("next").addEventListener("click", () => go(next.no, "learn"));
+    $("qr").scrollIntoView({ behavior: "smooth", block: "center" });
+    renderTabs();
+  }
+}
+
+function renderProgress() {
+  const nos = UNITS.map((u) => u.no);
+  const done = nos.filter((n) => percent(n) >= 100).length, started = nos.filter((n) => percent(n) > 0).length;
+  const aCount = nos.filter((n) => rec(n).feel === "A").length;
+  let html = `<div class="uhead"><h2>📊 講ごとの進捗</h2></div>
+  <p class="note">この端末に記録されます。「進み具合」は、授業プリントの練習（半分）と4択テストのベスト（半分）から出しています。A・B・Cは自分の手ごたえです。</p>
+  <div class="sum"><div><b>${done}</b><span>完了した講</span></div><div><b>${started}</b><span>始めた講</span></div><div><b>${aCount}</b><span>A（自信あり）の講</span></div><div><b>${nos.length}</b><span>全部の講</span></div></div>`;
+  GROUPS.forEach(([name, list]) => {
+    html += `<p class="gtitle">${esc(name)}</p><table><thead><tr><th>講</th><th>練習</th><th>4択</th><th class="hide-s">進み具合</th><th>手ごたえ</th></tr></thead><tbody>` +
+      list.map((no) => { const u = UNIT(no), r = rec(no), p = percent(no);
+        return `<tr><td class="t"><a href="#${key(no)}" data-go="${no}">第${no}講 ${esc(u.title)}</a></td><td>${Math.min(practiceDone(no),4)}/4</td><td>${r.quizBest ?? "—"}${r.quizBest != null ? "/" + QUIZ[key(no)].length : ""}</td>
+        <td class="hide-s"><div class="pbar"><div class="bar"><span style="width:${p}%"></span></div>${p}%</div></td>
+        <td><div class="abc">${["A","B","C"].map((x) => `<button data-feel="${no}" data-v="${x}" class="${r.feel === x ? "on" : ""}">${x}</button>`).join("")}</div></td></tr>`; }).join("") + "</tbody></table>";
+  });
+  html += `<div class="card"><p style="margin:0;font-weight:700">ほかの練習</p><div class="btnrow"><a class="big sub" href="saidoku-drill.html">🃏 再読文字ドリル（4択・カード合わせ）</a></div></div>
+  <p class="note">記録を消したいとき：<button id="reset" class="big sub" style="padding:2px 12px;font-size:13px">進捗をリセット</button></p>`;
+  $("view").innerHTML = html;
+  $("view").querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(+a.dataset.go, "learn"); }));
+  $("view").querySelectorAll("[data-feel]").forEach((b) => b.addEventListener("click", () => { const no = +b.dataset.feel; setRec(no, { feel: rec(no).feel === b.dataset.v ? null : b.dataset.v }); renderProgress(); }));
+  $("reset").addEventListener("click", () => { if (confirm("この端末の進捗をすべて消しますか？")) { localStorage.removeItem(PKEY); render(); } });
+}
+
+function render() { renderTabs(); ({ learn: renderLearn, quiz: renderQuiz, progress: renderProgress })[state.mode](); }
+["learn","quiz","progress"].forEach((m) => $("m-" + m).addEventListener("click", () => go(null, m)));
+window.addEventListener("hashchange", () => { fromHash(); render(); });
+window.addEventListener("pageshow", () => render());
+fromHash(); render();
+</script>
+</body>
+</html>
