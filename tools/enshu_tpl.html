@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>江原予備校 漢文 はじめから　問題演習編</title>
+<style>
+:root{--bg:#f7faf8;--paper:#fff;--ink:#152d37;--sub:#5a6f76;--line:#d5e5e0;--teal:#006453;--pale:#e6f4ef;--red:#c62a3a;--redbg:#fdeaec;--blue:#1f5fa8;--gold:#b07a12;--ok:#1d7a4a;--okbg:#e3f4ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Maru Gothic","BIZ UDGothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--teal);color:#fff;padding:18px 16px 0}
+header .in,.wrap{max-width:900px;margin:0 auto}
+.wrap{padding:14px 16px 80px}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.2;margin:0 0 4px;font-weight:900}
+h1 small{font-size:.6em;opacity:.9;margin-left:.4em}
+.lead{margin:0 0 12px;font-size:14px;opacity:.95}
+.lead a{color:#fff;font-weight:700}
+.units{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:12px}
+.units button{display:flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:14px}
+.units button .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.25);font-size:13px}
+.units button[aria-selected=true]{background:#fff;color:var(--teal)}
+.units button[aria-selected=true] .n{background:var(--teal);color:#fff}
+.units button.done .n{background:var(--gold);color:#fff}
+.uhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.uhead .no{color:var(--teal);font-weight:900}
+.uhead h2{margin:0;font-size:clamp(22px,4.5vw,30px);font-weight:900}
+.uhead .src{color:var(--sub);font-weight:700}
+.meta{color:var(--sub);font-size:14px;margin:2px 0 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tags span{background:var(--redbg);color:var(--red);border-radius:999px;padding:0 10px;font-size:13px;font-weight:700}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:12px 0}
+.han{font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif}
+/* 縦書き本文 */
+.honbun{writing-mode:vertical-rl;width:100%;height:540px;overflow-x:auto;overflow-y:hidden;background:#fffdf6;border:1px solid var(--line);border-radius:16px;padding:14px 10px;font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;font-size:0;line-height:0}
+.grp{display:inline-block;writing-mode:vertical-rl;vertical-align:top;white-space:nowrap}
+.cl{display:inline-block;position:relative;width:54px;vertical-align:top;writing-mode:vertical-rl}
+.cl .g{position:absolute;top:0;left:7px;width:30px;height:30px;font-size:26px;line-height:30px;text-align:center;font-weight:600;color:var(--ink)}
+.cl .ok,.cl .ok2,.cl .kt{position:absolute;font-size:12.5px;line-height:13px;white-space:nowrap;font-weight:500}
+.cl .ok{top:19px;right:3px;color:var(--blue)}
+.cl .ok2{top:19px;left:-3px;color:var(--blue)}
+.cl .kt{bottom:1px;left:-2px;color:var(--red);font-weight:600}
+.cl.p .g{font-size:24px}
+.cl.u::after{content:"";position:absolute;right:0;top:-1px;bottom:-1px;width:2px;background:var(--red)}
+.cl.lab .g{left:auto;right:-2px;width:18px;font-size:13px;line-height:18px;color:var(--red);font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+.sm .cl{width:42px}.sm .cl .g{font-size:20px;width:24px;height:24px;line-height:24px;left:5px}.sm .cl.p .g{font-size:19px}
+.sm .cl .ok,.sm .cl .ok2,.sm .cl .kt{font-size:10px;line-height:10.5px}.sm .cl .ok,.sm .cl .ok2{top:15px}
+.sm .cl.lab .g{font-size:11px;width:14px;line-height:14px}
+.mono .cl .ok,.mono .cl .ok2,.mono .cl .kt{color:var(--ink)}
+.hint{font-size:13px;color:var(--sub);margin:4px 2px 0}
+.notes{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none;font-size:14px}
+.notes b{font-family:"Noto Serif JP",serif;margin-right:4px}
+.notes li::before{content:"注　";color:var(--sub);font-size:12px}
+/* 設問 */
+.qbar{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);font-weight:700}
+.bar{height:8px;background:#e8ece9;border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.bar span{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:12px 0}
+.q .qn{font-size:13px;color:var(--sub);font-weight:700;margin:0}
+.q .qn em{font-style:normal;background:var(--pale);color:var(--teal);border-radius:6px;padding:0 8px;margin-left:6px}
+.q .qt{font-weight:700;font-size:17px;margin:2px 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px}
+.opts button .k{display:inline-grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#f0f3f1;font-size:13px;font-weight:700}
+.opts button:hover:not(:disabled){border-color:var(--teal)}
+.opts button.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.opts button.wrong{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.opts button:disabled{cursor:default}
+.exp{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#f4f8f6;font-size:15px}
+.exp.ok{border-left:4px solid var(--ok)} .exp.ng{border-left:4px solid var(--red)}
+.result{text-align:center}
+.result .score{font-size:42px;font-weight:900;color:var(--teal);margin:0}
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 18px;margin:12px 0}
+summary{font-weight:900;color:var(--teal);cursor:pointer}
+.kd{font-family:"Noto Serif JP",serif;font-size:17px;line-height:2}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:var(--redbg);color:var(--red);text-align:center}
+td.h{font-family:"Noto Serif JP",serif;font-size:16px;white-space:nowrap}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.big{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;font-weight:900;text-decoration:none}
+.big.sub{background:#fff;color:var(--teal)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.list a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px;color:var(--ink);text-decoration:none}
+.list a:hover{border-color:var(--teal)}
+.list .t{font-weight:900;font-size:19px}
+.list .s{font-size:13px;color:var(--sub)}
+.list .b{font-size:13px;font-weight:700;color:var(--teal)}
+.note{font-size:14px;color:var(--sub)}
+.sw{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px;margin:6px 2px 0}
+#print{display:none}
+@media(max-width:560px){.honbun{height:470px}.cl{width:48px}.cl .g{font-size:23px;left:5px;width:28px}.cl .ok{right:2px;font-size:11.5px}}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:11pt;line-height:1.6}
+  header,.wrap{display:none}
+  #print{display:block}
+  #print .honbun{height:148mm;border:1px solid #999;border-radius:0;background:#fff;overflow:hidden}
+  #print .notes{font-size:9.5pt}
+  .pq{font-size:10pt}
+  .pans .pq,.pans p,.pans td{font-size:10pt}
+  #print .cl .ok,#print .cl .ok2,#print .cl .kt,#print .cl.lab .g{color:#000}
+  #print .cl.u::after{background:#000}
+  .pq{break-inside:avoid;margin:5px 0}
+  .pq p{margin:0}
+  .pq ol{margin:2px 0 0;padding-left:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .pans{break-before:page}
+  .ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;margin-bottom:6px}
+  .ph h2{margin:0;font-size:16pt}
+  .box{display:inline-block;width:14mm;height:9mm;border:1px solid #000;vertical-align:middle;margin-left:8px}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>漢文 はじめから<small>問題演習編</small></h1>
+  <p class="lead">入試によく出る話で、句形と読解をたしかめよう。 <a href="index.html">← 目次（第1〜14講）</a>　<a href="#list">📋 演習の一覧</a></p>
+  <div class="units" id="units" role="tablist"></div>
+</div></header>
+<div class="wrap"><main id="view"></main></div>
+<div id="print"></div>
+<script>
+"use strict";
+/*__DATA__*/
+const PKEY = "kanbun-progress-v1";
+const KANA = ["ア","イ","ウ","エ"];
+const MARU = "①②③④⑤⑥⑦⑧⑨";
+const TITLE = (n) => ["","第一講","第二講","第三講","第四講","第五講","第六講","第七講","第八講","第九講","第十講","第十一講","第十二講","第十三講","第十四講"][n];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key = (no) => "e" + String(no).padStart(2, "0");
+function load() { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } }
+function rec(no) { return load()[key(no)] || {}; }
+function setRec(no, patch) { const all = load(); all[key(no)] = Object.assign(all[key(no)] || {}, patch); try { localStorage.setItem(PKEY, JSON.stringify(all)); } catch (e) {} }
+const SET = (no) => SETS.find((s) => s.no === no);
+let mono = false;
+try { mono = localStorage.getItem("kanbun-enshu-mono") === "1"; } catch (e) {}
+
+function cellHTML(c, sc = 1) {
+  if (c.lab) return `<span class="cl lab" style="height:${20 * sc}px"><span class="g">${MARU[c.lab - 1]}</span></span>`;
+  if (c.p) return `<span class="cl p${c.u ? " u" : ""}" style="height:${24 * sc}px"><span class="g">${esc(c.c)}</span></span>`;
+  const o = c.o || "", o2 = c.o2 || "", k = c.k || "";
+  let h = Math.max(44, 22 + Math.max(o.length, o2.length) * 13 + 2);
+  if (k && (o.length > 1 || o2)) h = Math.max(h, 22 + Math.max(o.length, o2.length) * 13 + k.length * 13);
+  if (k.length > 1) h = Math.max(h, 32 + k.length * 13);
+  const label = [c.c, k && "返り点 " + k, o && "送り仮名 " + o, o2 && "二度目の送り仮名 " + o2].filter(Boolean).join("、");
+  return `<span class="cl${c.u ? " u" : ""}" style="height:${Math.round(h * sc)}px" title="${esc(label)}"><span class="g">${esc(c.c)}</span>` +
+    (o ? `<span class="ok">${esc(o)}</span>` : "") + (o2 ? `<span class="ok2">${esc(o2)}</span>` : "") + (k ? `<span class="kt">${esc(k)}</span>` : "") + `</span>`;
+}
+function groups(cells) {
+  const out = []; let pend = [];
+  cells.forEach((c) => {
+    if (c.lab || "「『".includes(c.c)) pend.push(c);
+    else if (c.p && out.length) out[out.length - 1].push(c);
+    else { out.push(pend.concat([c])); pend = []; }
+  });
+  if (pend.length) out.push(pend);
+  return out;
+}
+const honbun = (s, cls = "") => `<div class="honbun ${cls}" role="img" aria-label="本文（縦書き）。書き下し文は下の『書き下し文と現代語訳』にあります。">${groups(s.cells).map((g) => `<span class="grp">${g.map((c) => cellHTML(c, cls.includes("sm") ? 0.8 : 1)).join("")}</span>`).join("")}</div>`;
+const notes = (s) => `<ul class="notes">${s.notes.map(([w, m]) => `<li><b>${esc(w)}</b>${esc(m)}</li>`).join("")}</ul>`;
+const pointsTable = (s) => `<table><thead><tr><th>句形</th><th>読み方</th><th>意味</th></tr></thead><tbody>${s.points.map(([h, r, m, l]) =>
+  `<tr><td class="h">${esc(h)}</td><td class="han">${esc(r)}</td><td>${esc(m)}${l ? `　<a href="kanbun-${String(l).padStart(2, "0")}.html">→第${l}講</a>` : ""}</td></tr>`).join("")}</tbody></table>`;
+
+let state = { no: 0 };
+function fromHash() { const m = location.hash.match(/^#e(\d\d)$/); state.no = m && SET(+m[1]) ? +m[1] : 0; }
+function go(no) { location.hash = no ? key(no) : "list"; }
+
+function renderTabs() {
+  $("units").replaceChildren(...SETS.map((s) => {
+    const b = document.createElement("button"); b.setAttribute("role", "tab");
+    b.innerHTML = `<span class="n">${s.no}</span>${esc(s.title)}`;
+    b.setAttribute("aria-selected", String(s.no === state.no));
+    if ((rec(s.no).quizBest || 0) === s.qs.length) b.classList.add("done");
+    b.addEventListener("click", () => go(s.no)); return b;
+  }));
+}
+
+function renderList() {
+  $("view").innerHTML = `<div class="uhead"><h2>📋 演習の一覧</h2></div>
+  <p class="note">第1〜14講で返り点・再読文字・否定を学んだあとの、仕上げの問題です。どれも入試や教科書によく出る有名な話です。本文を読み、6問の設問に答えましょう。まだ習っていない句形（疑問・反語・使役・比較など）は、各演習の「句形のポイント」で確認できます。</p>
+  <div class="list">${SETS.map((s) => { const r = rec(s.no);
+    return `<a href="#${key(s.no)}"><span class="s">演習${s.no}　${esc(s.src)}　目標${s.time}分</span><br><span class="t han">${esc(s.title)}</span><br><span class="s">${s.kukei.map(esc).join("・")}</span><br><span class="b">${r.quizBest != null ? `ベスト ${r.quizBest} / ${s.qs.length}${r.quizBest === s.qs.length ? "　★全問正解" : ""}` : "まだ解いていません"}</span></a>`; }).join("")}</div>`;
+  $("print").innerHTML = "";
+}
+
+function renderSet() {
+  const s = SET(state.no), r = rec(s.no);
+  $("view").innerHTML = `<div class="uhead"><span class="no">演習${s.no}</span><h2 class="han">${esc(s.title)}</h2><span class="src">${esc(s.src)}</span></div>
+  <p class="meta">${esc(s.genre)}　｜　目標時間 ${s.time}分　｜　ベスト ${r.quizBest ?? "—"} / ${s.qs.length}</p>
+  <div class="tags">${s.kukei.map((k) => `<span>${esc(k)}</span>`).join("")}</div>
+  <p style="margin:6px 0 4px;font-weight:700">${esc(s.lead)}よく読んで、あとの問いに答えなさい。</p>
+  <div id="hb">${honbun(s, mono ? "mono" : "")}</div>
+  <p class="hint">← 横にスクロールすると続きが読めます。字に指を置く（マウスを重ねる）と返り点・送り仮名の説明が出ます。</p>
+  <label class="sw"><input type="checkbox" id="mono" ${mono ? "checked" : ""}> 返り点・送り仮名を黒にする（入試と同じ見た目）</label>
+  <div class="card">${notes(s)}</div>
+  <div class="qbar"><span id="qa">答えた数 0 / ${s.qs.length}問</span><span id="qc">正解 0</span></div><div class="bar"><span id="qb"></span></div>
+  <div id="qs"></div><div id="qr"></div>
+  <details id="kd"><summary>書き下し文と現代語訳を見る</summary>
+    <p style="margin:10px 0 0;font-weight:900">書き下し文</p><p class="kd">${esc(s.kudashi)}</p>
+    <p style="margin:10px 0 0;font-weight:900">現代語訳</p><p>${esc(s.yaku)}</p></details>
+  <details open><summary>この演習の句形のポイント</summary>${pointsTable(s)}</details>
+  <div class="btnrow"><button class="big sub" id="print-btn">🖨 プリントにする（問題＋解答）</button>${SET(s.no + 1) ? `<a class="big" href="#${key(s.no + 1)}">演習${s.no + 1}へ →</a>` : ""}</div>`;
+  $("mono").addEventListener("change", (e) => { mono = e.target.checked; try { localStorage.setItem("kanbun-enshu-mono", mono ? "1" : "0"); } catch (x) {} $("hb").innerHTML = honbun(s, mono ? "mono" : ""); });
+  $("print-btn").addEventListener("click", () => window.print());
+  let answered = 0, correct = 0;
+  s.qs.forEach((q, i) => {
+    const box = document.createElement("div"); box.className = "q";
+    box.innerHTML = `<p class="qn">問${i + 1}<em>${esc(q.tag)}</em></p><p class="qt">${esc(q.q)}</p><div class="opts"></div>`;
+    const opts = box.querySelector(".opts");
+    q.o.forEach((opt, j) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.innerHTML = `<span class="k">${KANA[j]}</span><span>${esc(opt)}</span>`;
+      b.addEventListener("click", () => {
+        const ok = j === q.a;
+        [...opts.children].forEach((x, k) => { x.disabled = true; if (k === q.a) x.classList.add("right"); });
+        if (!ok) b.classList.add("wrong");
+        const e = document.createElement("p"); e.className = "exp " + (ok ? "ok" : "ng");
+        e.textContent = (ok ? "⭕ 正解！ " : `❌ 正解は ${KANA[q.a]}。 `) + q.e; box.append(e);
+        answered++; if (ok) correct++;
+        $("qa").textContent = `答えた数 ${answered} / ${s.qs.length}問`; $("qc").textContent = "正解 " + correct;
+        $("qb").style.width = (answered / s.qs.length * 100) + "%";
+        if (answered === s.qs.length) finish();
+      });
+      opts.append(b);
+    });
+    $("qs").append(box);
+  });
+  function finish() {
+    const best = Math.max(rec(s.no).quizBest || 0, correct);
+    setRec(s.no, { quizBest: best, quizLast: correct, quizAt: Date.now() });
+    $("qr").innerHTML = `<div class="card result"><p class="score">${correct} / ${s.qs.length}</p>
+      <p style="font-weight:700">${correct === s.qs.length ? "全問正解！ すばらしい！" : correct >= s.qs.length - 2 ? "よくできました。まちがえた問題の解説を読み直そう。" : "書き下し文と現代語訳を読んでから、もう一度やってみよう。"}</p>
+      <p class="note">ベスト記録 ${best} / ${s.qs.length}（この端末に記録しました）</p>
+      <div class="btnrow" style="justify-content:center"><button class="big sub" id="again">もう一度</button><button class="big sub" id="open-kd">書き下し文と訳を見る</button></div></div>`;
+    $("again").addEventListener("click", () => { renderSet(); window.scrollTo({ top: 0 }); });
+    $("open-kd").addEventListener("click", () => { $("kd").open = true; $("kd").scrollIntoView({ behavior: "smooth" }); });
+    renderTabs();
+  }
+  renderPrint(s);
+}
+
+function renderPrint(s) {
+  $("print").innerHTML = `<div class="ph"><h2>演習${s.no}　${esc(s.title)}　<span style="font-size:11pt">${esc(s.src)}</span></h2><span>名前＿＿＿＿＿＿＿＿　目標${s.time}分　　／${s.qs.length}</span></div>
+  <p style="margin:0 0 4px">${esc(s.lead)}よく読んで、あとの問いに答えなさい。</p>
+  ${honbun(s, "sm")}${notes(s)}
+  ${s.qs.map((q, i) => `<div class="pq"><p><b>問${i + 1}</b>　${esc(q.q)}<span class="box"></span></p><ol>${q.o.map((o, j) => `<li>${KANA[j]}　${esc(o)}</li>`).join("")}</ol></div>`).join("")}
+  <div class="pans"><div class="ph"><h2>演習${s.no}　解答と解説</h2><span>${esc(s.title)}</span></div>
+  ${s.qs.map((q, i) => `<p class="pq"><b>問${i + 1}　${KANA[q.a]}</b>　${esc(q.e)}</p>`).join("")}
+  <p style="margin:8px 0 0"><b>書き下し文</b></p><p class="han" style="margin:0">${esc(s.kudashi)}</p>
+  <p style="margin:8px 0 0"><b>現代語訳</b></p><p style="margin:0">${esc(s.yaku)}</p>
+  <p style="margin:8px 0 2px"><b>句形のポイント</b></p>${pointsTable(s)}</div>`;
+}
+
+function render() { renderTabs(); state.no ? renderSet() : renderList(); }
+window.addEventListener("hashchange", () => { fromHash(); render(); window.scrollTo({ top: 0 }); });
+window.addEventListener("pageshow", () => render());
+fromHash(); render();
+</script>
+</body>
+</html>
