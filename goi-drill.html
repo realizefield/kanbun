@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<title>和漢異義語・漢文常識語（一覧と4択）</title>
+<style>
+:root{--ink:#152d37;--muted:#47616a;--teal:#006453;--pale:#eaf6f2;--line:#c6dcd6;--blue:#174c81;--red:#a32639;--ok:#1d7a4a;--ng:#b3263a;--sheet:#d9343f}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7f5;color:var(--ink);font-family:"BIZ UDGothic","Yu Gothic",Meiryo,sans-serif;line-height:1.65}
+main{max-width:820px;margin:auto;padding:24px 14px 54px}
+header{border-bottom:2px solid var(--teal);padding:0 0 14px;margin-bottom:14px}
+header p{margin:0 0 4px;color:var(--teal);font-weight:700}
+h1{font-size:clamp(24px,5.5vw,36px);line-height:1.3;margin:0}
+h2{font-size:20px;margin:0 0 10px}
+h3{font-size:16px;margin:16px 0 6px;color:var(--teal)}
+a{color:var(--teal)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:2px solid var(--teal);background:#fff;color:var(--teal);font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--teal);color:#fff}
+.tabs.sets button{font-size:18px}
+.han{font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif}
+.meter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meter .num{font-size:22px;font-weight:700;color:var(--teal)}
+.bar{flex:1;min-width:160px;height:12px;background:var(--pale);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.note{color:var(--muted);margin:6px 0 0}
+.qno{color:var(--muted);font-weight:700;margin:0 0 4px}
+.prompt{font-size:19px;font-weight:700;margin:0 0 12px}
+.prompt .big{font-size:52px;display:block;text-align:center;line-height:1.2;margin:4px 0}
+.prompt .yomi{display:block;text-align:center;color:var(--muted);font-size:16px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices button{padding:12px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;font-size:17px;color:var(--ink);cursor:pointer;min-height:62px}
+.choices button:hover{border-color:var(--teal)}
+.choices button.correct{background:#e3f4ea;border-color:var(--ok);color:var(--ok);font-weight:700}
+.choices button.wrong{background:#fbe8eb;border-color:var(--ng);color:var(--ng)}
+.choices button .big{font-size:30px}
+#q-feedback{min-height:3.2em;margin:12px 0 6px;font-weight:700}
+#q-feedback.ok{color:var(--ok)} #q-feedback.ng{color:var(--ng)}
+#q-feedback small{display:block;font-weight:400;color:var(--ink)}
+.action{padding:8px 16px;border:1px solid var(--teal);border-radius:8px;color:var(--teal);background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--teal);color:#fff}
+.small{font-size:13px;padding:5px 10px}
+.qbar{height:8px;background:var(--pale);border-radius:99px;overflow:hidden;margin:0 0 12px}
+.qbar span{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.result .score{font-size:40px;font-weight:700;color:var(--teal);text-align:center;margin:6px 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.tools label{display:flex;gap:4px;align-items:center;font-weight:700}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th,.table td{border:1px solid var(--line);padding:5px 6px;vertical-align:top}
+.table th{background:var(--pale);white-space:nowrap}
+.table td.k{font-size:22px;text-align:center;white-space:nowrap}
+.table td.k small{display:block;font-size:12px;color:var(--muted);font-family:"BIZ UDGothic","Yu Gothic",sans-serif}
+.table td.kan{font-weight:700;color:var(--red)}
+.table td.ex{font-size:13px;color:var(--muted)}
+.table td.chk{text-align:center;width:3.5em}
+.table tr.done td{background:#f4faf7}
+.table tr.done td.k::after{content:"✓";color:var(--ok);font-size:14px;margin-left:2px}
+.sheet td.hide{color:transparent;background:var(--sheet)!important;cursor:pointer;border-color:#b72a34}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#fbe8eb;color:var(--ng);font-weight:700}
+.print-only{display:none}
+@media(max-width:520px){.choices{grid-template-columns:1fr}.table td.ex,.table th.ex{display:none}}
+@media screen{#print-list-sec,#print-test-sec{display:none!important}}
+@page{size:A4;margin:12mm}
+@media print{body{background:#fff}main{padding:0;max-width:none}.screen-only{display:none!important}.panel{border:0;padding:0;margin:0}
+ .table{font-size:11.5px}.table td.k{font-size:17px}tr{break-inside:avoid}.sheet td.hide{color:inherit;background:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="screen-only" style="margin:0 0 6px"><a href="index.html" style="font-weight:700">← 目次へもどる</a></p>
+  <p>漢文の基礎　語彙ドリル</p>
+  <h1>和漢異義語・漢文常識語を覚えよう</h1>
+</header>
+
+<section class="panel screen-only">
+  <div class="tabs sets" role="tablist">
+    <button role="tab" data-set="wakan" aria-selected="true">和漢異義語</button>
+    <button role="tab" data-set="joshiki" aria-selected="false">漢文常識語</button>
+  </div>
+  <p class="note" id="set-note"></p>
+  <div class="meter" style="margin-top:10px">
+    <span>覚えた語</span><span class="num" id="m-num"></span>
+    <div class="bar"><span id="m-bar"></span></div>
+  </div>
+  <p class="note" style="font-size:13px">4択で<b>2回続けて正解</b>すると「覚えた」になり、次からは出題されません。まちがえると「覚えていない」にもどります。一覧表のチェックで、自分で「覚えた」にすることもできます。</p>
+</section>
+
+<section class="panel screen-only">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-quiz" aria-selected="true">4択問題</button>
+    <button role="tab" id="tab-list" aria-selected="false">一覧表</button>
+  </div>
+</section>
+
+<section class="panel screen-only" id="view-quiz">
+  <div id="quiz-start"></div>
+  <div id="quiz-run" hidden>
+    <div class="qbar"><span id="q-bar"></span></div>
+    <p class="qno" id="q-no"></p>
+    <div class="prompt" id="q-prompt"></div>
+    <div class="choices" id="q-choices"></div>
+    <p id="q-feedback" role="status"></p>
+    <button class="action primary" id="q-next" hidden>次へ</button>
+  </div>
+  <div id="quiz-result" class="result" hidden></div>
+</section>
+
+<section class="panel screen-only" id="view-list" hidden>
+  <div class="tools">
+    <label><input type="checkbox" id="only-left"> 覚えていない語だけ</label>
+    <label><input type="checkbox" id="sheet"> 赤シート（意味をかくす）</label>
+    <button class="action small" id="print-list">一覧表を印刷</button>
+    <button class="action small" id="print-test">確認テストを印刷</button>
+    <button class="action small" id="reset">記録をリセット</button>
+  </div>
+  <p class="note" id="sheet-note" hidden>赤いところをタップすると、意味が見えます。</p>
+  <div id="list"></div>
+</section>
+
+<section id="print-list-sec" style="display:none"></section>
+<section id="print-test-sec" style="display:none"></section>
+</main>
+<script>
+const SETS = {
+wakan: {name:"和漢異義語", note:"同じ漢字でも、漢文と現代の日本語で意味がちがう語です。現代語の意味で読むと、まちがえます。", items:[
+ {id:"w01",k:"遠慮",y:"えんりょ",m:"先々のことまで深く考えること",g:"ひかえめにすること",ex:"人にして遠き慮り無ければ、必ず近き憂ひ有り（論語）"},
+ {id:"w02",k:"故人",y:"こじん",m:"古くからの友人",g:"亡くなった人",ex:"西のかた陽関を出づれば故人無からん（王維）"},
+ {id:"w03",k:"人間",y:"じんかん",m:"世の中・世間",g:"ひと・人類",ex:"人間到る処青山有り"},
+ {id:"w04",k:"丈夫",y:"じょうふ",m:"一人前の男子・立派な男",g:"体がじょうぶなこと",ex:"大丈夫当に此くのごとくなるべし（史記）"},
+ {id:"w05",k:"小人",y:"しょうじん",m:"徳のない、つまらない人物",g:"こども",ex:"小人閑居して不善を為す（大学）"},
+ {id:"w06",k:"大人",y:"たいじん",m:"徳の高い立派な人物",g:"おとな・成人",ex:"大人は赤子の心を失はず（孟子）"},
+ {id:"w07",k:"百姓",y:"ひゃくせい",m:"人民・一般の人々",g:"農民",ex:"百姓の心を以て心と為す（老子）"},
+ {id:"w08",k:"城",y:"しろ",m:"城壁で囲まれた町",g:"大名などが住む城郭",ex:"国破れて山河在り、城春にして草木深し（杜甫）"},
+ {id:"w09",k:"左右",y:"さゆう",m:"そばに仕える家来・側近",g:"ひだりとみぎ",ex:"左右皆泣く"},
+ {id:"w10",k:"先生",y:"せんせい",m:"年長者や学徳のある人への敬称",g:"学校の教師",ex:"先生は何をか以て教へんとする"},
+ {id:"w11",k:"学者",y:"がくしゃ",m:"学問をする人・学ぶ者",g:"研究者",ex:"古の学者は己の為にす（論語）"},
+ {id:"w12",k:"稽古",y:"けいこ",m:"昔のことを調べて考えること",g:"芸事などの練習",ex:"古を稽ふ"},
+ {id:"w13",k:"客",y:"かく",m:"よその家に身を寄せる人・旅人",g:"店や家に来る人",ex:"孟嘗君に客三千人有り"},
+ {id:"w14",k:"傾城",y:"けいせい",m:"国を傾けるほどの美女",g:"遊女",ex:"一たび顧みれば人の城を傾く（漢書）"},
+ {id:"w15",k:"走",y:"はしる",m:"逃げる",g:"かける（run）",ex:"甲を棄て兵を曳きて走る（孟子）"},
+ {id:"w16",k:"兵",y:"へい",m:"武器",g:"兵士",ex:"甲を棄て兵を曳きて走る（孟子）"},
+ {id:"w17",k:"師",y:"し",m:"軍隊",g:"先生・師匠",ex:"師を出だす"},
+ {id:"w18",k:"謝",y:"しゃす",m:"礼を言う・別れを告げる・ことわる",g:"あやまる",ex:"謝して去る（礼を言って立ち去る）"},
+ {id:"w19",k:"卒",y:"しゅっす",m:"死ぬ（身分ある人の死）",g:"学校を終える",ex:"年七十にして卒す"},
+ {id:"w20",k:"鬼",y:"き",m:"死者の魂・霊魂",g:"角のある怪物",ex:"鬼神を敬して之を遠ざく（論語）"},
+ {id:"w21",k:"少年",y:"しょうねん",m:"若者（年の若い人）",g:"男の子",ex:"少年老い易く学成り難し"},
+ {id:"w22",k:"春秋",y:"しゅんじゅう",m:"年月・年齢",g:"春と秋",ex:"春秋高し（年をとっている）"},
+ {id:"w23",k:"消息",y:"しょうそく",m:"栄えたりおとろえたりすること・移り変わり",g:"たより・連絡",ex:"天地の消息"},
+ {id:"w24",k:"人事",y:"じんじ",m:"人のなすべきこと・世の中のできごと",g:"会社などの人の配置",ex:"人事を尽くして天命を待つ"},
+ {id:"w25",k:"大家",y:"たいか",m:"身分の高い家柄・名門",g:"貸家の持ち主",ex:"大家の子"},
+ {id:"w26",k:"結構",y:"けっこう",m:"建物や文章の組み立て・構え",g:"よい・十分だ",ex:"宮殿の結構"},
+ {id:"w27",k:"不肖",y:"ふしょう",m:"親や師に似ず、おろかなこと",g:"自分をへりくだっていう言葉",ex:"不肖の子"},
+ {id:"w28",k:"文章",y:"ぶんしょう",m:"美しい模様・かざり（礼儀や制度）",g:"書かれた文",ex:"煥乎として其れ文章有り（論語）"},
+ {id:"w29",k:"風流",y:"ふうりゅう",m:"昔から伝わるよい風習・品格",g:"趣があって上品なこと",ex:"先王の風流"},
+ {id:"w30",k:"勉強",y:"べんきょう",m:"無理をしてつとめはげむこと",g:"学習すること",ex:"或いは勉強して之を行ふ（中庸）"}
+]},
+joshiki: {name:"漢文常識語", note:"人の呼び方・身分・社会・思想・年齢などの、漢文を読むときの基本知識です。",items:[
+ {id:"j01",c:"人の呼び方",k:"寡人",y:"かじん",m:"諸侯（王）が自分をへりくだっていう言葉"},
+ {id:"j02",c:"人の呼び方",k:"朕",y:"ちん",m:"皇帝（天子）が自分をさす言葉"},
+ {id:"j03",c:"人の呼び方",k:"臣",y:"しん",m:"家来が君主に対して自分をさす言葉"},
+ {id:"j04",c:"人の呼び方",k:"子",y:"し",m:"先生（男子の敬称）・あなた"},
+ {id:"j05",c:"人の呼び方",k:"夫子",y:"ふうし",m:"先生（『論語』では孔子のこと）"},
+ {id:"j06",c:"人の呼び方",k:"卿",y:"けい",m:"大臣・君主が臣下を親しんで呼ぶ「おまえ」"},
+ {id:"j07",c:"人の呼び方",k:"字",y:"あざな",m:"成人した男子がつける呼び名（通称）"},
+ {id:"j08",c:"人の呼び方",k:"諡",y:"おくりな",m:"死後に、生前の行いをたたえて贈る名"},
+ {id:"j09",c:"人物",k:"君子",y:"くんし",m:"徳と教養のある立派な人"},
+ {id:"j10",c:"人物",k:"聖人",y:"せいじん",m:"最高の徳をそなえた人（堯・舜・孔子など）"},
+ {id:"j11",c:"人物",k:"士",y:"し",m:"学問や教養を身につけた男子・役人"},
+ {id:"j12",c:"人物",k:"布衣",y:"ふい",m:"官職につかない一般の人（庶民）"},
+ {id:"j13",c:"人物",k:"匹夫",y:"ひっぷ",m:"身分の低い男・ただの男"},
+ {id:"j14",c:"人物",k:"豎子",y:"じゅし",m:"小僧・青二才（人をののしる言葉）"},
+ {id:"j15",c:"社会・政治",k:"天子",y:"てんし",m:"天の命令を受けて天下を治める君主"},
+ {id:"j16",c:"社会・政治",k:"諸侯",y:"しょこう",m:"天子から土地をもらって国を治める君主"},
+ {id:"j17",c:"社会・政治",k:"宰相",y:"さいしょう",m:"君主を助けて政治を行う最高の大臣"},
+ {id:"j18",c:"社会・政治",k:"社稷",y:"しゃしょく",m:"国家（もとは土地の神と穀物の神）"},
+ {id:"j19",c:"社会・政治",k:"天命",y:"てんめい",m:"天の命令・天から与えられた運命"},
+ {id:"j20",c:"社会・政治",k:"易姓革命",y:"えきせいかくめい",m:"徳を失った王朝が倒れ、別の姓の王朝に代わること"},
+ {id:"j21",c:"社会・政治",k:"科挙",y:"かきょ",m:"役人を選ぶための国家試験"},
+ {id:"j22",c:"社会・政治",k:"夷狄",y:"いてき",m:"中国のまわりの異民族"},
+ {id:"j23",c:"社会・政治",k:"四海",y:"しかい",m:"天下・世界じゅう"},
+ {id:"j24",c:"思想",k:"仁",y:"じん",m:"人を思いやる心（孔子が最も重んじた徳）"},
+ {id:"j25",c:"思想",k:"礼",y:"れい",m:"社会の秩序を保つための作法・決まり"},
+ {id:"j26",c:"思想",k:"儒家",y:"じゅか",m:"孔子・孟子の学派。仁と礼による政治を説く"},
+ {id:"j27",c:"思想",k:"道家",y:"どうか",m:"老子・荘子の学派。無為自然を説く"},
+ {id:"j28",c:"思想",k:"法家",y:"ほうか",m:"韓非子などの学派。法と刑罰による政治を説く"},
+ {id:"j29",c:"思想",k:"四書",y:"ししょ",m:"『論語』『孟子』『大学』『中庸』の四つの書物"},
+ {id:"j30",c:"年齢",k:"志学",y:"しがく",m:"十五歳"},
+ {id:"j31",c:"年齢",k:"弱冠",y:"じゃっかん",m:"二十歳（男子）"},
+ {id:"j32",c:"年齢",k:"而立",y:"じりつ",m:"三十歳"},
+ {id:"j33",c:"年齢",k:"不惑",y:"ふわく",m:"四十歳"},
+ {id:"j34",c:"年齢",k:"知命",y:"ちめい",m:"五十歳"},
+ {id:"j35",c:"年齢",k:"耳順",y:"じじゅん",m:"六十歳"},
+ {id:"j36",c:"年齢",k:"古稀",y:"こき",m:"七十歳"},
+ {id:"j37",c:"時・地理",k:"須臾",y:"しゅゆ",m:"ほんのしばらくの間"},
+ {id:"j38",c:"時・地理",k:"寸陰",y:"すんいん",m:"わずかな時間"},
+ {id:"j39",c:"時・地理",k:"江",y:"こう",m:"長江（揚子江）"},
+ {id:"j40",c:"時・地理",k:"河",y:"か",m:"黄河"}
+]}
+};
+"use strict";
+const STORE = "kanbun-goi-v1";
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let rec = {};
+try { rec = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { rec = {}; }
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(rec)); } catch (e) {} };
+const R = (id) => rec[id] || (rec[id] = {c: 0, m: false, w: 0});
+const known = (id) => !!(rec[id] && rec[id].m);
+
+let setKey = "wakan";
+const S = () => SETS[setKey];
+const items = () => S().items;
+
+function meter() {
+  const n = items().length, k = items().filter((d) => known(d.id)).length;
+  $("m-num").textContent = `${k} ／ ${n}`;
+  $("m-bar").style.width = (n ? k / n * 100 : 0) + "%";
+}
+
+// ---------- 4択 ----------
+let quiz = [], qi = 0, score = 0, misses = [], answered = false, newlyKnown = 0;
+function startPanel() {
+  const left = items().filter((d) => !known(d.id));
+  const box = $("quiz-start");
+  $("quiz-run").hidden = true; $("quiz-result").hidden = true; box.hidden = false;
+  if (!left.length) {
+    box.innerHTML = `<h2>${S().name}　4択問題</h2><p style="font-weight:700;color:var(--ok)">🎉 全部「覚えた」になりました！</p><p>ときどき全部の語から復習しましょう。</p><button class="action primary" id="go-all">全部の語から10問</button>`;
+    $("go-all").onclick = () => startQuiz(true);
+    return;
+  }
+  const n = Math.min(10, left.length);
+  box.innerHTML = `<h2>${S().name}　4択問題</h2><p>まだ覚えていない語が <b>${left.length}語</b> あります。その中から <b>${n}問</b> 出ます（前にまちがえた語が先に出ます）。</p><button class="action primary" id="go">はじめる</button>　<button class="action" id="go-all">全部の語から10問</button>`;
+  $("go").onclick = () => startQuiz(false);
+  $("go-all").onclick = () => startQuiz(true);
+}
+function makeQ(item) {
+  const all = items();
+  const others = all.filter((d) => d.id !== item.id);
+  const same = item.c ? others.filter((d) => d.c === item.c) : [];
+  const pool = (k, n) => { const s = pick(same, n); const rest = pick(others.filter((d) => !s.includes(d)), n); return s.concat(rest).slice(0, n); };
+  const types = setKey === "wakan" ? ["kan", "kan", "word"] : ["mean", "word", "yomi"];
+  const t = types[Math.floor(Math.random() * types.length)];
+  const head = `<span class="big han">${esc(item.k)}</span>`;
+  if (t === "kan") {
+    const opts = shuffle([item.m, item.g].concat(pick(others, 2).map((d) => d.m)));
+    return {item, prompt: `漢文での意味はどれ？${head}<span class="yomi">（${esc(item.y)}）</span>`, opts, ans: item.m,
+      explain: `「${item.k}」は漢文では「${item.m}」。現代語の「${item.g}」とはちがいます。`};
+  }
+  if (t === "word") {
+    const ds = setKey === "wakan" ? pick(others, 3) : pool("k", 3);
+    return {item, prompt: `「${esc(item.m)}」という意味の語はどれ？`, opts: shuffle([item].concat(ds)).map((d) => d.k), ans: item.k, big: true,
+      explain: `「${item.m}」は「${item.k}（${item.y}）」。`};
+  }
+  if (t === "mean") {
+    return {item, prompt: `意味はどれ？${head}<span class="yomi">（${esc(item.y)}）</span>`, opts: shuffle([item].concat(pool("m", 3))).map((d) => d.m), ans: item.m,
+      explain: `「${item.k}（${item.y}）」は「${item.m}」。`};
+  }
+  const ys = [...new Set(others.map((d) => d.y))].filter((y) => y !== item.y);
+  return {item, prompt: `読み方はどれ？${head}`, opts: shuffle([item.y].concat(pick(ys, 3))), ans: item.y,
+    explain: `「${item.k}」は「${item.y}」と読みます。意味は「${item.m}」。`};
+}
+function startQuiz(all) {
+  let list;
+  if (all) list = pick(items(), 10);
+  else {
+    const left = items().filter((d) => !known(d.id));
+    const missed = shuffle(left.filter((d) => R(d.id).w > 0)), fresh = shuffle(left.filter((d) => !(R(d.id).w > 0)));
+    list = missed.concat(fresh).slice(0, 10);
+    list = shuffle(list);
+  }
+  quiz = list.map(makeQ); qi = 0; score = 0; misses = []; newlyKnown = 0;
+  $("quiz-start").hidden = true; $("quiz-result").hidden = true; $("quiz-run").hidden = false;
+  showQ();
+}
+function showQ() {
+  const q = quiz[qi]; answered = false;
+  $("q-bar").style.width = (qi / quiz.length * 100) + "%";
+  $("q-no").textContent = `第${qi + 1}問 ／ ${quiz.length}問`;
+  $("q-prompt").innerHTML = q.prompt;
+  $("q-feedback").textContent = ""; $("q-feedback").className = ""; $("q-next").hidden = true;
+  const box = $("q-choices"); box.replaceChildren();
+  q.opts.forEach((o) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.innerHTML = q.big ? `<span class="big han">${esc(o)}</span>` : esc(o);
+    b.onclick = () => answer(b, o);
+    box.append(b);
+  });
+}
+function answer(btn, o) {
+  if (answered) return; answered = true;
+  const q = quiz[qi], r = R(q.item.id), ok = o === q.ans;
+  [...$("q-choices").children].forEach((b, i) => { b.disabled = true; if (q.opts[i] === q.ans) b.classList.add("correct"); });
+  const fb = $("q-feedback");
+  if (ok) {
+    score++; r.c++;
+    let tail = "";
+    if (!r.m && r.c >= 2) { r.m = true; newlyKnown++; tail = "「覚えた」になりました！ 次からは出ません。"; }
+    else if (!r.m) tail = "あと1回正解で「覚えた」になります。";
+    fb.className = "ok"; fb.innerHTML = `⭕ 正解！ ${tail}<small>${esc(q.explain)}</small>`;
+  } else {
+    btn.classList.add("wrong"); r.c = 0; r.m = false; r.w++;
+    misses.push(q);
+    fb.className = "ng"; fb.innerHTML = `❌ ざんねん。<small>${esc(q.explain)}</small>`;
+  }
+  save(); meter();
+  $("q-next").hidden = false; $("q-next").textContent = qi + 1 < quiz.length ? "次へ" : "結果を見る"; $("q-next").focus();
+}
+$("q-next").onclick = () => { qi++; if (qi < quiz.length) showQ(); else showResult(); };
+function showResult() {
+  $("quiz-run").hidden = true;
+  const r = $("quiz-result"); r.hidden = false;
+  const left = items().filter((d) => !known(d.id)).length;
+  r.innerHTML = `<h2>結果</h2><p class="score">${score} ／ ${quiz.length}</p>` +
+    `<p style="text-align:center;font-weight:700">今回「覚えた」になった語：${newlyKnown}語　／　まだ覚えていない語：${left}語</p>` +
+    (misses.length ? "<h3>まちがえた語（一覧表でもう一度確認しよう）</h3><ul>" + misses.map((m) => `<li><b class="han">${esc(m.item.k)}</b>（${esc(m.item.y)}）　${esc(m.explain)}</li>`).join("") + "</ul>" : "") +
+    `<p><button class="action primary" id="again">${left ? "覚えていない語でもう一度" : "もどる"}</button></p>`;
+  $("again").onclick = () => left ? startQuiz(false) : startPanel();
+  renderList();
+}
+
+// ---------- 一覧 ----------
+function rowsHTML(list, forPrint) {
+  const w = setKey === "wakan";
+  const head = w ? `<tr>${forPrint ? "" : '<th class="chk">覚えた</th>'}<th>語（読み）</th><th>漢文での意味</th><th>現代語の意味</th><th class="ex">例</th></tr>`
+                 : `<tr>${forPrint ? "" : '<th class="chk">覚えた</th>'}<th>語（読み）</th><th>意味</th></tr>`;
+  const body = list.map((d) => {
+    const k = known(d.id);
+    const chk = forPrint ? "" : `<td class="chk"><input type="checkbox" data-id="${d.id}" ${k ? "checked" : ""} aria-label="${esc(d.k)}を覚えた"></td>`;
+    const word = `<td class="k han">${esc(d.k)}<small>${esc(d.y)}</small></td>`;
+    return w ? `<tr class="${k && !forPrint ? "done" : ""}">${chk}${word}<td class="kan hide">${esc(d.m)}</td><td>${esc(d.g)}</td><td class="ex han">${esc(d.ex)}</td></tr>`
+             : `<tr class="${k && !forPrint ? "done" : ""}">${chk}${word}<td class="kan hide">${esc(d.m)}</td></tr>`;
+  }).join("");
+  return `<table class="table"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+}
+function grouped(list, forPrint) {
+  if (setKey === "wakan") return rowsHTML(list, forPrint);
+  const cats = [...new Set(list.map((d) => d.c))];
+  return cats.map((c) => `<h3>${esc(c)}</h3>` + rowsHTML(list.filter((d) => d.c === c), forPrint)).join("");
+}
+function renderList() {
+  let list = items();
+  if ($("only-left").checked) list = list.filter((d) => !known(d.id));
+  const box = $("list");
+  box.className = $("sheet").checked ? "sheet" : "";
+  $("sheet-note").hidden = !$("sheet").checked;
+  box.innerHTML = list.length ? grouped(list, false) : '<p style="font-weight:700;color:var(--ok)">覚えていない語はありません。🎉</p>';
+  if (!$("sheet").checked) box.querySelectorAll("td.hide").forEach((t) => t.classList.remove("hide"));
+  box.querySelectorAll("td.hide").forEach((t) => t.onclick = () => t.classList.remove("hide"));
+  box.querySelectorAll("input[data-id]").forEach((c) => c.onchange = () => {
+    const r = R(c.dataset.id); r.m = c.checked; r.c = c.checked ? 2 : 0; save(); meter(); renderList();
+  });
+}
+["only-left", "sheet"].forEach((id) => $(id).onchange = renderList);
+$("reset").onclick = () => {
+  if (!window.confirm(`${S().name}の「覚えた」記録を消して、はじめからにしますか？`)) return;
+  items().forEach((d) => delete rec[d.id]); save(); meter(); renderList(); startPanel();
+};
+function doPrint(kind) {
+  const list = items();
+  $("print-list-sec").innerHTML = `<h2>${S().name}　一覧表</h2>` + grouped(list, true);
+  const blank = (d) => `<tr><td class="k han">${esc(d.k)}<small>${esc(d.y)}</small></td><td style="height:34px;width:70%"></td></tr>`;
+  $("print-test-sec").innerHTML = `<h2>${S().name}　確認テスト</h2><p>名前（　　　　　　　　）　次の語の${setKey === "wakan" ? "漢文での" : ""}意味を書きましょう。</p>` +
+    `<table class="table"><thead><tr><th>語（読み）</th><th>意味</th></tr></thead><tbody>${shuffle(list).map(blank).join("")}</tbody></table>`;
+  $("print-list-sec").style.display = kind === "list" ? "block" : "none";
+  $("print-test-sec").style.display = kind === "test" ? "block" : "none";
+  window.print();
+}
+$("print-list").onclick = () => doPrint("list");
+$("print-test").onclick = () => doPrint("test");
+
+// ---------- タブ ----------
+document.querySelectorAll(".sets button").forEach((b) => b.onclick = () => {
+  setKey = b.dataset.set;
+  document.querySelectorAll(".sets button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  $("set-note").textContent = S().note; meter(); startPanel(); renderList();
+  try { history.replaceState(null, "", "#" + setKey); } catch (e) {}
+});
+const views = {quiz: "view-quiz", list: "view-list"};
+Object.keys(views).forEach((name) => $("tab-" + name).onclick = () => {
+  Object.keys(views).forEach((n) => { $(views[n]).hidden = n !== name; $("tab-" + n).setAttribute("aria-selected", String(n === name)); });
+});
+const start = location.hash.replace("#", "");
+(document.querySelector(`.sets button[data-set="${SETS[start] ? start : "wakan"}"]`)).click();
+</script>
+</body>
+</html>

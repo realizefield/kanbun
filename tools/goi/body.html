@@ -1,0 +1,56 @@
+<body>
+<main>
+<header>
+  <p class="screen-only" style="margin:0 0 6px"><a href="index.html" style="font-weight:700">← 目次へもどる</a></p>
+  <p>漢文の基礎　語彙ドリル</p>
+  <h1>和漢異義語・漢文常識語を覚えよう</h1>
+</header>
+
+<section class="panel screen-only">
+  <div class="tabs sets" role="tablist">
+    <button role="tab" data-set="wakan" aria-selected="true">和漢異義語</button>
+    <button role="tab" data-set="joshiki" aria-selected="false">漢文常識語</button>
+  </div>
+  <p class="note" id="set-note"></p>
+  <div class="meter" style="margin-top:10px">
+    <span>覚えた語</span><span class="num" id="m-num"></span>
+    <div class="bar"><span id="m-bar"></span></div>
+  </div>
+  <p class="note" style="font-size:13px">4択で<b>2回続けて正解</b>すると「覚えた」になり、次からは出題されません。まちがえると「覚えていない」にもどります。一覧表のチェックで、自分で「覚えた」にすることもできます。</p>
+</section>
+
+<section class="panel screen-only">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-quiz" aria-selected="true">4択問題</button>
+    <button role="tab" id="tab-list" aria-selected="false">一覧表</button>
+  </div>
+</section>
+
+<section class="panel screen-only" id="view-quiz">
+  <div id="quiz-start"></div>
+  <div id="quiz-run" hidden>
+    <div class="qbar"><span id="q-bar"></span></div>
+    <p class="qno" id="q-no"></p>
+    <div class="prompt" id="q-prompt"></div>
+    <div class="choices" id="q-choices"></div>
+    <p id="q-feedback" role="status"></p>
+    <button class="action primary" id="q-next" hidden>次へ</button>
+  </div>
+  <div id="quiz-result" class="result" hidden></div>
+</section>
+
+<section class="panel screen-only" id="view-list" hidden>
+  <div class="tools">
+    <label><input type="checkbox" id="only-left"> 覚えていない語だけ</label>
+    <label><input type="checkbox" id="sheet"> 赤シート（意味をかくす）</label>
+    <button class="action small" id="print-list">一覧表を印刷</button>
+    <button class="action small" id="print-test">確認テストを印刷</button>
+    <button class="action small" id="reset">記録をリセット</button>
+  </div>
+  <p class="note" id="sheet-note" hidden>赤いところをタップすると、意味が見えます。</p>
+  <div id="list"></div>
+</section>
+
+<section class="print-only" id="print-list-sec"></section>
+<section class="print-only" id="print-test-sec"></section>
+</main>
