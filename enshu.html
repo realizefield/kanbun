@@ -182,7 +182,7 @@ function renderTabs() {
 
 function renderList() {
   $("view").innerHTML = `<div class="uhead"><h2>📋 演習の一覧</h2></div>
-  <p class="note">第1〜14講で返り点・再読文字・否定を学んだあとの、仕上げの問題です。どれも入試や教科書によく出る有名な話です。本文を読み、6問の設問に答えましょう。まだ習っていない句形（疑問・反語・使役・比較など）は、各演習の「句形のポイント」で確認できます。</p>
+  <p class="note">第1〜14講で返り点・再読文字・否定を学んだあとの、仕上げの問題です。どれも入試や教科書によく出る有名な話です。本文を読み、6問の設問に答えましょう。疑問・反語・使役・比較などの句形は、各演習の「句形のポイント」の表から第15〜23講の解説へ進めます。</p>
   <div class="list">${SETS.map((s) => { const r = rec(s.no);
     return `<a href="#${key(s.no)}"><span class="s">演習${s.no}　${esc(s.src)}　目標${s.time}分</span><br><span class="t han">${esc(s.title)}</span><br><span class="s">${s.kukei.map(esc).join("・")}</span><br><span class="b">${r.quizBest != null ? `ベスト ${r.quizBest} / ${s.qs.length}${r.quizBest === s.qs.length ? "　★全問正解" : ""}` : "まだ解いていません"}</span></a>`; }).join("")}</div>`;
   $("print").innerHTML = "";
