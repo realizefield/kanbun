@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>江原予備校 漢文 はじめから　共通テスト演習編</title>
+<style>
+/*__BASE_CSS__*/
+/* 共通テスト演習編の追加 */
+header{background:#7a3b69}
+.units button[aria-selected=true]{color:#7a3b69}
+.units button[aria-selected=true] .n{background:#7a3b69}
+.cl .rb{position:absolute;top:1px;right:3px;font-size:10.5px;line-height:11px;color:#6b7c81;font-family:"Zen Maru Gothic",sans-serif;font-weight:500;white-space:nowrap}
+.cl .jn{position:absolute;left:21px;bottom:-4px;width:2px;height:8px;background:var(--ink)}
+.cl.box .g{border:2px solid var(--ink);font-size:18px;font-family:"Zen Maru Gothic",sans-serif;width:28px;left:8px}
+.cl.lab .g.kt2{font-size:11px;letter-spacing:-1px}
+.cl.u2::after{content:"";position:absolute;right:-1px;top:-1px;bottom:-1px;width:5px;border-left:1.5px solid var(--red);border-right:1.5px solid var(--red)}
+.mono .cl .rb{color:#555}
+.mono .cl.u::after{background:var(--ink)}
+.mono .cl.u2::after{border-color:var(--ink)}
+.mono .cl.lab .g{color:var(--ink)}
+.tlabel{font-weight:900;color:#7a3b69;margin:14px 0 4px}
+.cut{font-weight:900;color:var(--sub);text-align:center;margin:6px 0}
+.honbun.poem{height:auto;min-height:280px}
+.dlg{background:#fff8e6;border-left:4px solid #e0a526;border-radius:0 12px 12px 0;padding:8px 14px;margin:0 0 10px;font-size:15px;line-height:1.9;white-space:pre-wrap}
+.opts button .k{font-family:"Zen Maru Gothic",sans-serif;font-size:15px}
+.km{font-size:.62em;color:var(--red);vertical-align:sub;margin:0 1px;font-weight:700}
+.han ruby rt,.kd ruby rt{font-size:.5em;color:#6b7c81;font-family:"Zen Maru Gothic",sans-serif}
+.pdfs{display:flex;gap:10px;flex-wrap:wrap}
+.style{background:#f3e8f0;color:#7a3b69;border-radius:999px;padding:0 10px;font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>漢文 はじめから<small>共通テスト演習編</small></h1>
+  <p class="lead">共通テストと同じ形の問題（選択肢5つ・会話文・複数の文章）で仕上げよう。 <a href="index.html">← 目次</a>　<a href="enshu.html">📝 問題演習編</a>　<a href="#list">📋 一覧</a></p>
+  <div class="units" id="units" role="tablist"></div>
+</div></header>
+<div class="wrap"><main id="view"></main></div>
+<script>
+"use strict";
+/*__DATA__*/
+const PKEY = "kanbun-progress-v1";
+const NUM = "①②③④⑤⑥⑦⑧⑨";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key = (no) => "k" + String(no).padStart(2, "0");
+function load() { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } }
+function rec(no) { return load()[key(no)] || {}; }
+function setRec(no, patch) { const all = load(); all[key(no)] = Object.assign(all[key(no)] || {}, patch); try { localStorage.setItem(PKEY, JSON.stringify(all)); } catch (e) {} }
+const SET = (no) => SETS.find((s) => s.no === no);
+let mono = false;
+try { mono = localStorage.getItem("kanbun-enshu-mono") === "1"; } catch (e) {}
+const labTxt = (l) => /\d/.test(l) ? NUM[+l - 1] : l;
+// 選択肢・設問の「字[返り点]」を小さな返り点つきで表示
+const km = (s) => esc(s).replace(/\[([^\]]+)\]/g, '<span class="km">$1</span>');
+
+function cellHTML(c) {
+  const o = c.o || "", o2 = c.o2 || "", k = c.k || "", r = c.r || "";
+  const uc = c.u ? (/\d/.test(c.u) ? " u" : " u2") : "";
+  let h = Math.max(44, 22 + (r.length * 11) + o.length * 13 + 2);
+  h = Math.max(h, 22 + o2.length * 13 + 2);
+  if (k) h = Math.max(h, 22 + Math.max(o.length + r.length, o2.length) * 13 + k.length * 13);
+  if (k.length > 1) h = Math.max(h, 32 + k.length * 13);
+  const label = [c.c, r && "読み " + r, k && "返り点 " + k, o && "送り仮名 " + o, o2 && "二度目の送り仮名 " + o2, c.oki && "置き字（読まない）"].filter(Boolean).join("、");
+  let x = `<span class="cl${uc}${c.box ? " box" : ""}" style="height:${h}px" title="${esc(label)}"><span class="g">${esc(c.c)}</span>`;
+  if (r) x += `<span class="rb">${esc(r)}</span>`;
+  if (o) x += `<span class="ok" style="top:${r ? 2 + r.length * 11 : 19}px">${esc(o)}</span>`;
+  if (o2) x += `<span class="ok2">${esc(o2)}</span>`;
+  if (k) x += `<span class="kt">${esc(k)}</span>`;
+  if (c.join) x += `<span class="jn"></span>`;
+  return x + `</span>`;
+}
+const punct = (ch, u) => `<span class="cl p${u ? (/\d/.test(u) ? " u" : " u2") : ""}" style="height:24px"><span class="g">${esc(ch)}</span></span>`;
+const labHTML = (l) => `<span class="cl lab" style="height:${/\d/.test(l) ? 20 : 30}px"><span class="g${/\d/.test(l) ? "" : " kt2"}">${/\d/.test(l) ? NUM[+l - 1] : "（" + l + "）"}</span></span>`;
+function textHTML(t, cls = "") {
+  let h = "";
+  t.cells.forEach((c, i) => {
+    let g = "";
+    if (c.ulab) g += labHTML(c.ulab);
+    if (c.pre) g += [...c.pre].map((ch) => punct(ch, "")).join("");
+    g += cellHTML(c);
+    if (c.p) { const nx = t.cells[i + 1]; const cont = c.u && nx && nx.u === c.u; g += [...c.p].map((ch) => punct(ch, cont ? c.u : "")).join(""); }
+    h += `<span class="grp">${g}</span>`;
+    if (c.br) h += "<br>";
+  });
+  return `<div class="honbun ${t.poem ? "poem " : ""}${cls}" role="img" aria-label="本文（縦書き）。書き下し文は下の『書き下し文と現代語訳』にあります。">${h}</div>`;
+}
+const notesHTML = (t) => `<ul class="notes">${t.notes.map(([w, m]) => `<li><b>${esc(w)}</b>${esc(m)}</li>`).join("")}</ul>`;
+const pointsTable = (s) => `<table><thead><tr><th>句形・知識</th><th>読み方</th><th>意味</th></tr></thead><tbody>${s.points.map(([h, r, m, l]) =>
+  `<tr><td class="h">${esc(h)}</td><td class="han">${esc(r)}</td><td>${esc(m)}${l ? `　<a href="kanbun-${String(l).padStart(2, "0")}.html">→第${l}講</a>` : ""}</td></tr>`).join("")}</tbody></table>`;
+
+let state = { no: 0 };
+function fromHash() { const m = location.hash.match(/^#k(\d\d)$/); state.no = m && SET(+m[1]) ? +m[1] : 0; }
+function go(no) { location.hash = no ? key(no) : "list"; }
+
+function renderTabs() {
+  $("units").replaceChildren(...SETS.map((s) => {
+    const b = document.createElement("button"); b.setAttribute("role", "tab");
+    b.innerHTML = `<span class="n">${s.no}</span>${esc(s.title)}`;
+    b.setAttribute("aria-selected", String(s.no === state.no));
+    if ((rec(s.no).quizBest || 0) === s.qs.length) b.classList.add("done");
+    b.addEventListener("click", () => go(s.no)); return b;
+  }));
+}
+const PDFS = `<div class="pdfs"><a class="big sub" href="print/kyotsu-mondai.pdf" target="_blank">🖨 印刷用（問題）</a><a class="big sub" href="print/kyotsu-kaitou.pdf" target="_blank">🖨 解答・解説</a></div>`;
+
+function renderList() {
+  $("view").innerHTML = `<div class="uhead"><h2>📋 共通テスト演習の一覧</h2></div>
+  <p class="note">大学入学共通テストの漢文と同じ形の問題です。選択肢は5つ。返り点と書き下し文の組合せ、会話文の空欄、二つの文章の読みくらべなど、共通テストによく出る問い方をそろえました。第1〜23講と「問題演習編」を終えてから取り組みましょう。読みにくい字には読み仮名をつけています。</p>
+  <div class="list">${SETS.map((s) => { const r = rec(s.no);
+    return `<a href="#${key(s.no)}"><span class="s">演習${s.no}　${esc(s.src)}　目標${s.time}分</span><br><span class="t han">${esc(s.title)}</span><br><span class="s">${esc(s.genre)}　${s.style.map((x) => "［" + esc(x) + "］").join("")}</span><br><span class="b">${r.quizBest != null ? `ベスト ${r.quizBest} / ${s.qs.length}${r.quizBest === s.qs.length ? "　★全問正解" : ""}` : "まだ解いていません"}</span></a>`; }).join("")}</div>
+  <div class="card"><p style="margin:0 0 6px;font-weight:700">紙で解くときは</p>${PDFS}</div>`;
+}
+
+function renderSet() {
+  const s = SET(state.no), r = rec(s.no);
+  const texts = () => s.texts.map((t) => (t.cont ? `<p class="cut">${esc(t.label)}</p>` : (t.label ? `<p class="tlabel han">${esc(t.label)}</p>` : "")) + textHTML(t, mono ? "mono" : "")).join("");
+  $("view").innerHTML = `<div class="uhead"><span class="no" style="color:#7a3b69">共通テスト演習${s.no}</span><h2 class="han">${esc(s.title)}</h2><span class="src">${esc(s.src)}</span></div>
+  <p class="meta">${esc(s.genre)}　｜　目標時間 ${s.time}分　｜　${s.qs.length}問　｜　ベスト ${r.quizBest ?? "—"} / ${s.qs.length}</p>
+  <div class="tags">${s.style.map((k) => `<span class="style">${esc(k)}</span>`).join("")}${s.kukei.map((k) => `<span>${esc(k)}</span>`).join("")}</div>
+  <p style="margin:6px 0 4px;font-weight:700">${esc(s.lead)}</p>
+  <div id="hb">${texts()}</div>
+  <p class="hint">← 横にスクロールすると続きが読めます。字に指を置く（マウスを重ねる）と、読み・返り点・送り仮名の説明が出ます。</p>
+  <label class="sw"><input type="checkbox" id="mono" ${mono ? "checked" : ""}> 返り点・送り仮名を黒にする（試験と同じ見た目）</label>
+  <div class="card">${s.texts.map((t) => (s.texts.length > 1 ? `<p style="margin:0;font-weight:700;font-size:13px">${esc(t.label === "（中略）" ? "（中略）のあと" : t.label)}</p>` : "") + notesHTML(t)).join("")}</div>
+  <div class="qbar"><span id="qa">答えた数 0 / ${s.qs.length}問</span><span id="qc">正解 0</span></div><div class="bar"><span id="qb"></span></div>
+  <div id="qs"></div><div id="qr"></div>
+  <details id="kd"><summary>書き下し文と現代語訳を見る</summary>
+    ${s.texts.map((t, i) => `${s.texts.length > 1 ? `<p style="margin:12px 0 0;font-weight:900;color:#7a3b69">${esc(t.label)}</p>` : ""}
+    <p style="margin:10px 0 0;font-weight:900">書き下し文</p><p class="kd">${t.kd}</p>
+    <p style="margin:10px 0 0;font-weight:900">現代語訳</p><p>${esc(s.yaku[i])}</p>`).join("")}</details>
+  <details open><summary>この演習の句形・知識のポイント</summary>${pointsTable(s)}</details>
+  <div class="btnrow">${PDFS}${SET(s.no + 1) ? `<a class="big" href="#${key(s.no + 1)}">演習${s.no + 1}へ →</a>` : ""}</div>`;
+  $("mono").addEventListener("change", (e) => { mono = e.target.checked; try { localStorage.setItem("kanbun-enshu-mono", mono ? "1" : "0"); } catch (x) {} $("hb").innerHTML = texts(); });
+  let answered = 0, correct = 0;
+  s.qs.forEach((q, i) => {
+    const box = document.createElement("div"); box.className = "q";
+    box.innerHTML = `<p class="qn">問${i + 1}<em>${esc(q.tag)}</em></p><p class="qt">${km(q.q)}</p>${q.pre ? `<div class="dlg">${esc(q.pre)}</div>` : ""}<div class="opts"></div>`;
+    const opts = box.querySelector(".opts");
+    q.o.forEach((opt, j) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.innerHTML = `<span class="k">${NUM[j]}</span><span class="${/\[/.test(opt) ? "han" : ""}">${km(opt)}</span>`;
+      b.addEventListener("click", () => {
+        const ok = j === q.a;
+        [...opts.children].forEach((x, k) => { x.disabled = true; if (k === q.a) x.classList.add("right"); });
+        if (!ok) b.classList.add("wrong");
+        const e = document.createElement("p"); e.className = "exp " + (ok ? "ok" : "ng");
+        e.innerHTML = (ok ? "⭕ 正解！ " : `❌ 正解は ${NUM[q.a]}。 `) + km(q.e); box.append(e);
+        answered++; if (ok) correct++;
+        $("qa").textContent = `答えた数 ${answered} / ${s.qs.length}問`; $("qc").textContent = "正解 " + correct;
+        $("qb").style.width = (answered / s.qs.length * 100) + "%";
+        if (answered === s.qs.length) finish();
+      });
+      opts.append(b);
+    });
+    $("qs").append(box);
+  });
+  function finish() {
+    const best = Math.max(rec(s.no).quizBest || 0, correct);
+    setRec(s.no, { quizBest: best, quizLast: correct, quizAt: Date.now() });
+    $("qr").innerHTML = `<div class="card result"><p class="score">${correct} / ${s.qs.length}</p>
+      <p style="font-weight:700">${correct === s.qs.length ? "全問正解！ 共通テストの力がついています。" : correct >= s.qs.length - 2 ? "よくできました。まちがえた問題の解説を読み直そう。" : "書き下し文と現代語訳を読んでから、もう一度やってみよう。"}</p>
+      <p class="note">ベスト記録 ${best} / ${s.qs.length}（この端末に記録しました）</p>
+      <div class="btnrow" style="justify-content:center"><button class="big sub" id="again">もう一度</button><button class="big sub" id="open-kd">書き下し文と訳を見る</button></div></div>`;
+    $("again").addEventListener("click", () => { renderSet(); window.scrollTo({ top: 0 }); });
+    $("open-kd").addEventListener("click", () => { $("kd").open = true; $("kd").scrollIntoView({ behavior: "smooth" }); });
+    renderTabs();
+  }
+}
+
+function render() { renderTabs(); state.no ? renderSet() : renderList(); }
+window.addEventListener("hashchange", () => { fromHash(); render(); window.scrollTo({ top: 0 }); });
+window.addEventListener("pageshow", () => render());
+fromHash(); render();
+</script>
+</body>
+</html>
