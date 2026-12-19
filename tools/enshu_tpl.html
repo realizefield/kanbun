@@ -41,6 +41,8 @@ h1 small{font-size:.6em;opacity:.9;margin-left:.4em}
 .cl{display:inline-block;position:relative;width:54px;vertical-align:top;writing-mode:vertical-rl}
 .cl .g{position:absolute;top:0;left:7px;width:30px;height:30px;font-size:26px;line-height:30px;text-align:center;font-weight:600;color:var(--ink)}
 .cl .ok,.cl .ok2,.cl .kt{position:absolute;font-size:12.5px;line-height:13px;white-space:nowrap;font-weight:500}
+.cl .jn{position:absolute;left:21px;bottom:-5px;width:2px;height:10px;background:var(--red)}
+.mono .cl .jn{background:var(--ink)}
 .cl .ok{top:19px;right:3px;color:var(--blue)}
 .cl .ok2{top:19px;left:-3px;color:var(--blue)}
 .cl .kt{bottom:1px;left:-2px;color:var(--red);font-weight:600}
@@ -149,7 +151,7 @@ function cellHTML(c, sc = 1) {
   if (k.length > 1) h = Math.max(h, 32 + k.length * 13);
   const label = [c.c, k && "返り点 " + k, o && "送り仮名 " + o, o2 && "二度目の送り仮名 " + o2].filter(Boolean).join("、");
   return `<span class="cl${c.u ? " u" : ""}" style="height:${Math.round(h * sc)}px" title="${esc(label)}"><span class="g">${esc(c.c)}</span>` +
-    (o ? `<span class="ok">${esc(o)}</span>` : "") + (o2 ? `<span class="ok2">${esc(o2)}</span>` : "") + (k ? `<span class="kt">${esc(k)}</span>` : "") + `</span>`;
+    (o ? `<span class="ok">${esc(o)}</span>` : "") + (o2 ? `<span class="ok2">${esc(o2)}</span>` : "") + (k ? `<span class="kt">${esc(k)}</span>` : "") + (c.j ? `<span class="jn"></span>` : "") + `</span>`;
 }
 function groups(cells) {
   const out = []; let pend = [];

@@ -21,6 +21,7 @@ def parse(text):
         elif ch == "<":
             u = int(text[i + 1]); cells.append({"lab": u}); i += 2
         elif ch == ">": u = None; i += 1
+        elif ch == "-": cells[-1]["j"] = 1; i += 1
         else:
             c = {"c": ch}
             if ch in PUNCT: c["p"] = 1

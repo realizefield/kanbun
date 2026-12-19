@@ -393,7 +393,7 @@ function renderProgress() {
         <td class="hide-s"><div class="pbar"><div class="bar"><span style="width:${p}%"></span></div>${p}%</div></td>
         <td><div class="abc">${["A","B","C"].map((x) => `<button data-feel="${no}" data-v="${x}" class="${r.feel === x ? "on" : ""}">${x}</button>`).join("")}</div></td></tr>`; }).join("") + "</tbody></table>";
   });
-  html += `<div class="card"><p style="margin:0;font-weight:700">ほかの練習</p><div class="btnrow"><a class="big sub" href="saidoku-drill.html">🃏 再読文字ドリル（4択・カード合わせ）</a><a class="big sub" href="goi-drill.html#wakan">📚 和漢異義語（覚えた ${goiCount("w")}/30）</a><a class="big sub" href="goi-drill.html#joshiki">📚 漢文常識語（覚えた ${goiCount("j")}/40）</a><a class="big sub" href="enshu.html">📝 問題演習編（入試によく出る話 8題）</a></div></div>
+  html += `<div class="card"><p style="margin:0;font-weight:700">ほかの練習</p><div class="btnrow"><a class="big sub" href="saidoku-drill.html">🃏 再読文字ドリル（4択・カード合わせ）</a><a class="big sub" href="goi-drill.html#wakan">📚 和漢異義語（覚えた ${goiCount("w")}/30）</a><a class="big sub" href="goi-drill.html#joshiki">📚 漢文常識語（覚えた ${goiCount("j")}/40）</a><a class="big sub" href="enshu.html">📝 問題演習編（入試によく出る話 10題）</a></div></div>
   <p class="note">記録を消したいとき：<button id="reset" class="big sub" style="padding:2px 12px;font-size:13px">進捗をリセット</button></p>`;
   $("view").innerHTML = html;
   $("view").querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(+a.dataset.go, "learn"); }));
